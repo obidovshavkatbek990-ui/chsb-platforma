@@ -3,3189 +3,709 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHSB Platformasi — Informatika va Sun'iy intellekt</title>
+    <title>CHSB - Himoyalangan Onlayn Test Tizimi</title>
     <style>
-        /* ==================== ASOSIY DIZAYN O'ZGARUVCHILARI ==================== */
         :root {
-            --primary: #1e3a8a;
-            --primary-hover: #172554;
-            --primary-light: #eff6ff;
-            --primary-border: #bfdbfe;
-            --accent: #0d9488;
-            --accent-hover: #0f766e;
-            --accent-light: #f0fdfa;
-            --bg-body: #f1f5f9;
-            --bg-card: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --text-light: #94a3b8;
-            --border-color: #cbd5e1;
-            --border-soft: #e2e8f0;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #16a34a;
             --danger: #dc2626;
-            --danger-light: #fef2f2;
-            --warning: #d97706;
-            --warning-light: #fffbeb;
-            --success: #059669;
-            --success-light: #ecfdf5;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* ==================== YUQORI PANEL (NAVBAR) ==================== */
-        .navbar {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: #ffffff;
-            padding: 14px 24px;
-            box-shadow: var(--shadow-md);
-            position: sticky;
-            top: 0;
-            z-index: 40;
-        }
-
-        .navbar-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-logo {
-            width: 42px;
-            height: 42px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .brand-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-        }
-
-        .brand-subtitle {
-            font-size: 0.78rem;
-            color: #cbd5e1;
-        }
-
-        .role-switcher {
-            display: flex;
-            background: rgba(15, 23, 42, 0.45);
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            gap: 4px;
-        }
-
-        .role-btn {
-            border: none;
-            background: transparent;
-            color: #cbd5e1;
-            padding: 8px 16px;
-            border-radius: 9px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .role-btn:hover {
-            color: #ffffff;
-        }
-
-        .role-btn.active {
-            background: #ffffff;
-            color: var(--primary);
-            box-shadow: var(--shadow-sm);
-        }
-
-        /* ==================== ASOSIY KONTEYNER VA KARTALAR ==================== */
-        .container {
-            max-width: 1280px;
-            width: 100%;
-            margin: 22px auto;
-            padding: 0 16px;
-            flex: 1;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-soft);
-            box-shadow: var(--shadow-sm);
-            padding: 24px;
-            margin-bottom: 20px;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* ==================== FORMA ELEMENTLARI ==================== */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-
-        label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
-
-        input[type="text"],
-        input[type="password"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 10px 13px;
-            border-radius: var(--radius-md);
-            border: 1.5px solid var(--border-color);
-            background: #f8fafc;
-            color: var(--text-main);
-            font-size: 0.94rem;
-            font-family: inherit;
-            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            background: #ffffff;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
-        }
-
-        /* ==================== TUGMALAR ==================== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 10px 18px;
-            border-radius: var(--radius-md);
-            border: none;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.18s ease;
-            font-family: inherit;
-            text-decoration: none;
-        }
-
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.2);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-accent {
-            background: var(--accent);
-            color: #ffffff;
-            box-shadow: 0 3px 10px rgba(13, 148, 136, 0.2);
-        }
-
-        .btn-accent:hover:not(:disabled) {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-outline {
-            background: #ffffff;
-            color: var(--text-main);
-            border: 1.5px solid var(--border-color);
-        }
-
-        .btn-outline:hover:not(:disabled) {
-            background: #f8fafc;
-            border-color: #94a3b8;
-        }
-
-        .btn-danger {
-            background: var(--danger-light);
-            color: var(--danger);
-            border: 1px solid #fecaca;
-        }
-
-        .btn-danger:hover:not(:disabled) {
-            background: var(--danger);
-            color: #ffffff;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.8rem;
-            border-radius: var(--radius-sm);
-        }
-
-        /* ==================== FAN TANLASH KARTOCHKALARI ==================== */
-        .subject-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-            margin-top: 4px;
-        }
-
-        .subject-card {
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            background: #f8fafc;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-align: left;
-        }
-
-        .subject-card:hover {
-            border-color: #93c5fd;
-            background: #ffffff;
-        }
-
-        .subject-card.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12);
-        }
-
-        .subject-badge {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            background: #e2e8f0;
-            color: var(--text-main);
-            font-weight: 800;
-            font-size: 1.05rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .subject-card.selected .subject-badge {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        .subject-card.selected.ai-theme {
-            border-color: var(--accent);
-            background: var(--accent-light);
-            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
-        }
-
-        .subject-card.selected.ai-theme .subject-badge {
-            background: var(--accent);
-            color: #ffffff;
-        }
-
-        .status-banner {
-            padding: 12px 16px;
-            border-radius: var(--radius-md);
-            font-size: 0.88rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .status-banner.ok {
-            background: var(--success-light);
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-        }
-
-        .status-banner.empty {
-            background: var(--warning-light);
-            border: 1px solid #fde68a;
-            color: #92400e;
-        }
-
-        .status-banner.info {
-            background: var(--primary-light);
-            border: 1px solid var(--primary-border);
-            color: var(--primary);
-        }
-
-        /* ==================== TEST TOPSHIRISH OYNASI ==================== */
-        .exam-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-soft);
-            margin-bottom: 20px;
-        }
-
-        .timer-box {
-            background: var(--primary-light);
-            border: 1.5px solid var(--primary-border);
-            color: var(--primary);
-            padding: 8px 16px;
-            border-radius: var(--radius-md);
-            font-weight: 800;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .timer-box.danger {
-            background: var(--danger-light);
-            border-color: #fecaca;
-            color: var(--danger);
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        .exam-layout {
-            display: grid;
-            grid-template-columns: 1fr 270px;
-            gap: 20px;
-            align-items: start;
-        }
-
-        @media (max-width: 860px) {
-            .exam-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .question-text {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 18px;
-            line-height: 1.55;
-            white-space: pre-line;
-        }
-
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .option-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 13px 16px;
-            border: 2px solid var(--border-soft);
-            border-radius: var(--radius-md);
-            background: #ffffff;
-            cursor: pointer;
-            transition: all 0.16s ease;
-        }
-
-        .option-item:hover {
-            border-color: #93c5fd;
-            background: #f8fafc;
-        }
-
-        .option-item.selected {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .option-letter {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: #f1f5f9;
-            color: var(--text-muted);
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .option-item.selected .option-letter {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        .nav-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .nav-num {
-            aspect-ratio: 1;
-            border-radius: 9px;
-            border: 1.5px solid var(--border-color);
-            background: #f8fafc;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .nav-num.answered {
-            background: var(--accent-light);
-            border-color: var(--accent);
-            color: var(--accent-hover);
-        }
-
-        .nav-num.current {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #ffffff;
-            transform: scale(1.06);
-        }
-
-        /* ==================== ADMIN PANEL TABLARI ==================== */
-        .admin-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--border-soft);
-            padding-bottom: 12px;
-        }
-
-        .tab-btn {
-            padding: 10px 16px;
-            border-radius: var(--radius-md);
-            border: 1.5px solid transparent;
-            background: #ffffff;
-            color: var(--text-muted);
-            font-weight: 700;
-            font-size: 0.86rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .tab-btn:hover {
-            background: #f8fafc;
-            color: var(--text-main);
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            box-shadow: var(--shadow-sm);
-        }
-
-        /* ==================== SINF KESIMIDA ALOHIDA KATAKLI JADVAL VA GRID ==================== */
-        .excel-grid-wrap {
-            overflow-x: auto;
-            border: 2px solid #94a3b8;
-            border-radius: var(--radius-md);
-            background: #ffffff;
-        }
-
-        .excel-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.86rem;
-            text-align: left;
-        }
-
-        .excel-table th {
-            background: #1e293b;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            padding: 11px 12px;
-            border: 1px solid #475569;
-            white-space: nowrap;
-        }
-
-        .excel-table th.sub-inf {
-            background: #1e3a8a;
-        }
-
-        .excel-table th.sub-ai {
-            background: #0f766e;
-        }
-
-        .excel-table td {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            vertical-align: middle;
-        }
-
-        .excel-table tr:nth-child(even) td.cell-base {
-            background: #f8fafc;
-        }
-
-        /* Alohida natija kataklari (Cells) ranglari */
-        .score-cell {
-            border-radius: 8px;
-            padding: 8px 10px;
-            border: 1.5px solid transparent;
-            min-width: 165px;
-        }
-
-        .score-cell.excellent {
-            background: #ecfdf5;
-            border-color: #6ee7b7;
-            color: #065f46;
-        }
-
-        .score-cell.good {
-            background: #eff6ff;
-            border-color: #93c5fd;
-            color: #1e3a8a;
-        }
-
-        .score-cell.satisfactory {
-            background: #fffbeb;
-            border-color: #fcd34d;
-            color: #92400e;
-        }
-
-        .score-cell.poor {
-            background: #fef2f2;
-            border-color: #fca5a5;
-            color: #991b1b;
-        }
-
-        .score-cell.pending {
-            background: #f8fafc;
-            border: 1.5px dashed #cbd5e1;
-            color: #64748b;
-            text-align: center;
-        }
-
-        /* Alohida katakli karta (Card Grid) ko'rinishi */
-        .student-cells-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 16px;
-        }
-
-        .student-cell-card {
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            background: #ffffff;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .student-cell-header {
-            background: #f8fafc;
-            padding: 12px 14px;
-            border-bottom: 1.5px solid var(--border-soft);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .student-cell-body {
-            padding: 14px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .subject-mini-cell {
-            border-radius: 10px;
-            padding: 10px;
-            border: 1.5px solid #e2e8f0;
-        }
-
-        /* ==================== WORD (.DOCX) YUKLASH ZONASI ==================== */
-        .drop-zone {
-            border: 2.5px dashed #93c5fd;
-            background: #f8fafc;
-            border-radius: var(--radius-lg);
-            padding: 28px 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .drop-zone:hover,
-        .drop-zone.dragover {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        /* ==================== BADGELAR VA STATISTIKA ==================== */
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 700;
-        }
-
-        .badge-blue { background: var(--primary-light); color: var(--primary); }
-        .badge-teal { background: var(--accent-light); color: var(--accent-hover); }
-        .badge-green { background: var(--success-light); color: var(--success); }
-        .badge-red { background: var(--danger-light); color: var(--danger); }
-        .badge-amber { background: var(--warning-light); color: var(--warning); }
-        .badge-gray { background: #f1f5f9; color: #475569; }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .stat-card {
-            background: #ffffff;
-            border: 1.5px solid var(--border-soft);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-        }
-
-        .stat-label {
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-        }
-
-        .stat-value {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-top: 4px;
-        }
-
-        /* ==================== MODAL VA TOAST ==================== */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 100;
-        }
-
-        .modal-box {
-            background: #ffffff;
-            border-radius: var(--radius-lg);
-            max-width: 520px;
-            width: 100%;
-            padding: 24px;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .toast-container {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 120;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-width: 370px;
-        }
-
-        .toast {
-            padding: 13px 16px;
-            border-radius: var(--radius-md);
-            color: #ffffff;
-            font-size: 0.88rem;
-            font-weight: 600;
-            box-shadow: var(--shadow-lg);
-            animation: slideIn 0.25s ease;
-        }
-
-        .toast.success { background: #059669; }
-        .toast.error { background: #dc2626; }
-        .toast.warning { background: #d97706; }
-        .toast.info { background: #1e3a8a; }
-
-        @keyframes slideIn {
-            from { transform: translateY(15px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .footer {
-            text-align: center;
-            padding: 16px;
-            font-size: 0.8rem;
-            color: var(--text-light);
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        header h1 { font-size: 1.3rem; }
+        .status-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; }
+        .container { max-width: 960px; width: 100%; margin: 2rem auto; padding: 0 1rem; flex: 1; }
+        .card { background: var(--card); border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+        .login-card { max-width: 440px; margin: 2rem auto; }
+        h2 { margin-bottom: 1rem; color: var(--text); }
+        .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; flex-wrap: wrap; }
+        .tab-btn { padding: 0.6rem 1.2rem; border: none; background: transparent; cursor: pointer; font-weight: 600; color: #64748b; border-radius: 8px; transition: 0.2s; }
+        .tab-btn.active { background: var(--primary); color: white; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 500; }
+        input, select, textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+        button.btn { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button.btn:hover { background: var(--primary-dark); }
+        button.btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        button.btn-success { background: var(--success); }
+        button.btn-danger { background: var(--danger); padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+        .hidden { display: none !important; }
+        .question-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; background: #f8fafc; }
+        .option-label { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.5rem; cursor: pointer; background: white; }
+        .option-label:hover { background: #eff6ff; border-color: var(--primary); }
+        .option-label input { width: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        th { background: #f8fafc; font-weight: 600; }
+        .timer { font-size: 1.2rem; font-weight: bold; color: var(--danger); background: #fee2e2; padding: 0.4rem 1rem; border-radius: 8px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .code-pill { font-family: monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+        @media (max-width: 650px) { .grid-2 { grid-template-columns: 1fr; } }
+        @media print {
+            header, .no-print { display: none !important; }
+            .card { box-shadow: none; padding: 0; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==================== YUQORI PANEL ==================== -->
-    <header class="navbar">
-        <div class="navbar-inner">
-            <div class="brand">
-                <div class="brand-logo">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                    </svg>
+<header>
+    <h1>CHSB Onlayn Test Tizimi</h1>
+    <div style="display:flex; gap:10px; align-items:center;">
+        <span id="userBadge" class="status-badge">Tizimga kirilmagan</span>
+        <button id="logoutBtn" class="btn hidden" style="background:rgba(255,255,255,0.2); padding:0.4rem 0.9rem; font-size:0.9rem;">Chiqish</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- 1. YAGONA KIRISH OYNASI -->
+    <div id="loginView" class="card login-card">
+        <h2 style="text-align:center;">Tizimga kirish</h2>
+        <p style="color:#64748b; font-size:0.9rem; text-align:center; margin-bottom:1.2rem;">
+            O'qituvchi bergan login va parolni kiriting
+        </p>
+        <div class="form-group">
+            <label>Login:</label>
+            <input type="text" id="loginInput" placeholder="Masalan: ali.valiyev" autocomplete="username">
+        </div>
+        <div class="form-group">
+            <label>Parol:</label>
+            <input type="password" id="passwordInput" placeholder="Parolni kiriting" autocomplete="current-password">
+        </div>
+        <div id="loginError" style="color:var(--danger); font-size:0.9rem; margin-bottom:1rem;" class="hidden"></div>
+        <button id="loginSubmitBtn" class="btn" style="width:100%;">Kirish</button>
+    </div>
+
+    <!-- 2. O'QUVCHI TEST TANLASH OYNASI -->
+    <div id="studentDashboardView" class="card hidden">
+        <h2 id="welcomeStudentTitle">Xush kelibsiz!</h2>
+        <p id="welcomeStudentSub" style="color:#64748b; margin-bottom:1.5rem;"></p>
+
+        <div class="form-group">
+            <label>Sinfingiz uchun tayinlangan testni tanlang:</label>
+            <select id="studentTestSelect">
+                <option value="">-- Testlar yuklanmoqda --</option>
+            </select>
+        </div>
+        <button id="startTestBtn" class="btn">Testni boshlash</button>
+    </div>
+
+    <!-- 3. TEST ISHLASH OYNASI -->
+    <div id="quizView" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:10px;">
+            <div>
+                <h2 id="quizTitle" style="margin-bottom:0.2rem;">Test nomi</h2>
+                <p id="quizStudentInfo" style="color:#64748b; font-size:0.95rem;"></p>
+            </div>
+            <div id="timerDisplay" class="timer">20:00</div>
+        </div>
+        <div id="questionsContainer"></div>
+        <button id="submitQuizBtn" class="btn btn-success" style="width:100%; margin-top:1rem;">Testni yakunlash va yuborish</button>
+    </div>
+
+    <!-- 4. NATIJA OYNASI -->
+    <div id="resultView" class="card hidden" style="text-align:center;">
+        <h2 style="color:var(--success); font-size:1.8rem;">Test yakunlandi!</h2>
+        <p id="resultStudent" style="font-size:1.1rem; margin:0.5rem 0;"></p>
+        <div style="font-size:2.5rem; font-weight:bold; color:var(--primary); margin:1.5rem 0;" id="resultScore">0 / 0</div>
+        <p id="resultPercent" style="font-size:1.2rem; color:#475569; margin-bottom:1.5rem;"></p>
+        <button id="backToDashBtn" class="btn">Asosiy oynaga qaytish</button>
+    </div>
+
+    <!-- 5. O'QITUVCHI ADMIN PANELI -->
+    <div id="adminPanelView" class="card hidden">
+        <div class="tabs no-print">
+            <button class="tab-btn active" data-tab="studentsTab">O'quvchilar va Loginlar</button>
+            <button class="tab-btn" data-tab="testsTab">Testlar</button>
+            <button class="tab-btn" data-tab="resultsTab">Natijalar</button>
+        </div>
+
+        <!-- TAB 1: O'QUVCHILAR VA LOGIN YARATISH -->
+        <div id="studentsTab" class="tab-content">
+            <div class="no-print" style="background:#f8fafc; padding:1.2rem; border-radius:10px; border:1px solid var(--border); margin-bottom:1.5rem;">
+                <h3 style="margin-bottom:0.8rem;">Yangi o'quvchilar uchun login-parol yaratish</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Sinfni tanlang:</label>
+                        <select id="addStudentClass">
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>O'quvchilar ro'yxati (har biri yangi qatordan):</label>
+                        <textarea id="addStudentsList" rows="4" placeholder="Aliyev Vali
+Karimova Madina
+Toshmatov Sardor"></textarea>
+                    </div>
                 </div>
-                <div>
-                    <div class="brand-title">CHSB Elektron Platformasi</div>
-                    <div class="brand-subtitle">O'quvchilar ro'yxati • Sinf kesimida natijalar • Informatika &amp; Sun'iy intellekt</div>
+                <button id="createStudentsBtn" class="btn btn-success">Login va parollarni yaratish</button>
+                <span id="createProgress" style="margin-left:10px; font-weight:600; color:var(--primary);"></span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;" class="no-print">
+                <select id="filterStudentClass" style="width:auto;">
+                    <option value="all">Barcha sinflar</option>
+                    <option value="5">5-sinf</option>
+                    <option value="6">6-sinf</option>
+                    <option value="7">7-sinf</option>
+                    <option value="8">8-sinf</option>
+                    <option value="9">9-sinf</option>
+                    <option value="10">10-sinf</option>
+                    <option value="11">11-sinf</option>
+                </select>
+                <div style="display:flex; gap:8px;">
+                    <button id="exportLoginsBtn" class="btn btn-success" style="padding:0.5rem 1rem; font-size:0.9rem;">Loginlarni Excel (CSV) yuklash</button>
+                    <button onclick="window.print()" class="btn" style="padding:0.5rem 1rem; font-size:0.9rem;">Chop etish (Print)</button>
                 </div>
             </div>
 
-            <div class="role-switcher">
-                <button type="button" id="nav-student-btn" class="role-btn active" onclick="switchMainView('student-login')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    <span>O'quvchi kirishi</span>
-                </button>
-                <button type="button" id="nav-admin-btn" class="role-btn" onclick="switchMainView('admin-login')">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                    <span>O'qituvchi (Admin)</span>
-                </button>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sinf</th>
+                            <th>O'quvchi F.I.Sh</th>
+                            <th>Login</th>
+                            <th>Parol</th>
+                            <th class="no-print">Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody"></tbody>
+                </table>
             </div>
         </div>
-    </header>
 
-    <!-- ==================== ASOSIY KONTENT ==================== -->
-    <main class="container">
-
-        <!-- 1. O'QUVCHI KIRISH OYNASI (RO'YXAT ASOSIDA) -->
-        <section id="view-student-login" class="card" style="max-width: 800px; margin: 8px auto;">
-            <div style="margin-bottom: 18px; border-bottom: 1px solid var(--border-soft); padding-bottom: 14px;">
-                <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">CHSB Test Topshirish Oynasi</h1>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
-                    Avval sinfingiz va harfingizni tanlang, so'ng ro'yxatdan o'z ism-familiyangizni belgilang.
-                </p>
-            </div>
-
-            <form onsubmit="handleStudentStart(event)">
-                <!-- 1-QADAM: SINF VA HARF -->
-                <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr;">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="st-grade">1. Sinf (5–11) *</label>
-                        <select id="st-grade" onchange="onStudentClassChange()">
-                            <option value="5">5-sinf</option>
-                            <option value="6">6-sinf</option>
-                            <option value="7">7-sinf</option>
-                            <option value="8">8-sinf</option>
-                            <option value="9" selected>9-sinf</option>
-                            <option value="10">10-sinf</option>
-                            <option value="11">11-sinf</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="st-letter">2. Sinf harfi *</label>
-                        <select id="st-letter" onchange="onStudentClassChange()">
-                            <option value="A" selected>"A" sinf</option>
-                            <option value="B">"B" sinf</option>
-                            <option value="D">"D" sinf</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="st-quarter">3. Chorak *</label>
-                        <select id="st-quarter" onchange="refreshStudentStatus()">
-                            <option value="1-chorak" selected>1-chorak</option>
-                            <option value="2-chorak">2-chorak</option>
-                            <option value="3-chorak">3-chorak</option>
-                            <option value="4-chorak">4-chorak</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- 2-QADAM: RO'YXATDAN O'QUVCHINI TANLASH + TEZKOR QIDIRUV -->
-                <div style="background: #f8fafc; border: 1.5px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
-                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
-                        <label for="st-select-id" style="margin-bottom: 0;">4. Ro'yxatdan o'z F.I.Sh.ingizni tanlang *</label>
-                        <span id="st-roster-count-badge" class="badge badge-blue">0 nafar o'quvchi</span>
-                    </div>
-
-                    <div class="form-grid" style="grid-template-columns: 1fr 1.6fr; margin-bottom: 0;">
-                        <input type="text" id="st-search-input" placeholder="Ism bo'yicha tezkor qidirish..." oninput="filterStudentDropdown()">
-                        <select id="st-select-id" onchange="refreshStudentStatus()" required>
-                            <option value="">-- O'quvchini tanlang --</option>
-                        </select>
-                    </div>
-                    <div id="st-empty-roster-msg" class="hidden" style="margin-top: 8px; font-size: 0.84rem; color: var(--danger); font-weight: 600;">
-                        ⚠ Bu sinfga hali o'quvchilar ro'yxatga olinmagan. O'qituvchi (Admin) panelidan o'quvchilarni ro'yxatga kiriting!
-                    </div>
-                </div>
-
-                <!-- 3-QADAM: 2 TA FAN TANLASH -->
+        <!-- TAB 2: TEST QO'SHISH -->
+        <div id="testsTab" class="tab-content hidden">
+            <div class="grid-2">
                 <div class="form-group">
-                    <label>5. Fanni tanlang (1-fan yoki 2-fan) *</label>
-                    <input type="hidden" id="st-subject" value="Sun'iy intellekt">
-                    <div class="subject-cards">
-                        <button type="button" id="card-subj-1" class="subject-card" onclick="selectSubject('Informatika')">
-                            <div class="subject-badge">1</div>
-                            <div>
-                                <div style="font-weight: 800; font-size: 1rem; color: var(--text-main);">1-fan: Informatika</div>
-                                <div style="font-size: 0.8rem; color: var(--text-muted);">Informatika va axborot texnologiyalari</div>
-                            </div>
-                        </button>
-
-                        <button type="button" id="card-subj-2" class="subject-card selected ai-theme" onclick="selectSubject('Sun\'iy intellekt')">
-                            <div class="subject-badge">2</div>
-                            <div>
-                                <div style="font-weight: 800; font-size: 1rem; color: var(--text-main);">2-fan: Sun'iy intellekt</div>
-                                <div style="font-size: 0.8rem; color: var(--text-muted);">Sun'iy intellekt asoslari va Python</div>
-                            </div>
-                        </button>
-                    </div>
+                    <label>Test nomi (masalan: 1-CHSB Informatika):</label>
+                    <input type="text" id="newTestTitle" placeholder="Test nomi">
                 </div>
-
-                <!-- O'QUVCHI HOLATI VA SAVOLLAR TAYYORLIGI -->
-                <div id="st-attempt-banner" class="status-banner info hidden">
-                    <span id="st-attempt-text"></span>
-                    <span id="st-attempt-badge" class="badge badge-blue"></span>
-                </div>
-
-                <div id="st-status-banner" class="status-banner ok">
-                    <span id="st-status-text">Tanlangan yo'nalish bo'yicha savollar tekshirilmoqda...</span>
-                    <span id="st-status-badge" class="badge badge-green">Tayyor</span>
-                </div>
-
-                <button type="submit" id="btn-start-exam" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;">
-                    <span>CHSB Testini Boshlash</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-            </form>
-        </section>
-
-        <!-- 2. O'QUVCHI TEST TOPSHIRISH OYNASI -->
-        <section id="view-exam" class="hidden">
-            <div class="card">
-                <div class="exam-header">
-                    <div>
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px;">
-                            <span id="exam-subj-badge" class="badge badge-teal">Sun'iy intellekt</span>
-                            <span id="exam-meta-text" style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">9-"A" sinf • 1-chorak</span>
-                        </div>
-                        <div id="exam-student-name" style="font-size: 1.05rem; font-weight: 800;">O'quvchi F.I.Sh.</div>
-                    </div>
-
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div id="exam-timer" class="timer-box">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span id="timer-display">20:00</span>
-                        </div>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="promptFinishExam()">Testni yakunlash</button>
-                    </div>
-                </div>
-
-                <div class="exam-layout">
-                    <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <span id="q-counter-label" class="badge badge-blue">1-savol / 20</span>
-                            <span id="q-points-label" style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">2 ball</span>
-                        </div>
-
-                        <div id="exam-q-text" class="question-text">Savol matni...</div>
-
-                        <div id="exam-options" class="options-list"></div>
-
-                        <div style="display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-soft);">
-                            <button type="button" id="btn-prev-q" class="btn btn-outline" onclick="navigateQuestion(-1)">← Oldingi savol</button>
-                            <button type="button" id="btn-next-q" class="btn btn-primary" onclick="navigateQuestion(1)">Keyingi savol →</button>
-                        </div>
-                    </div>
-
-                    <div style="background: #f8fafc; border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 16px;">
-                        <div style="font-weight: 800; font-size: 0.88rem; margin-bottom: 4px;">Savollar xaritasi</div>
-                        <div id="answered-progress" style="font-size: 0.8rem; color: var(--text-muted);">Belgilangan: 0 / 0</div>
-                        <div id="exam-nav-grid" class="nav-grid"></div>
-                        <button type="button" class="btn btn-accent" style="width: 100%; margin-top: 16px;" onclick="promptFinishExam()">
-                            Javoblarni yuborish
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. O'QUVCHI NATIJA VA TAHLIL OYNASI -->
-        <section id="view-result" class="hidden">
-            <div class="card" style="max-width: 880px; margin: 0 auto;">
-                <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid var(--border-soft);">
-                    <span id="res-level-badge" class="badge badge-green" style="font-size: 0.85rem; padding: 6px 14px; margin-bottom: 10px;">A'lo natija</span>
-                    <h2 style="font-size: 1.5rem; font-weight: 800;">CHSB Imtihon Natijasi</h2>
-                    <p id="res-student-meta" style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;"></p>
-                </div>
-
-                <div class="stats-grid" style="margin-top: 20px;">
-                    <div class="stat-card" style="background: var(--primary-light); border-color: var(--primary-border);">
-                        <div class="stat-label" style="color: var(--primary);">To'plangan ball</div>
-                        <div id="res-points" class="stat-value" style="color: var(--primary);">0 / 0</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Foiz ko'rsatkichi</div>
-                        <div id="res-percent" class="stat-value">0%</div>
-                    </div>
-                    <div class="stat-card" style="background: var(--accent-light); border-color: #99f6e4;">
-                        <div class="stat-label" style="color: var(--accent-hover);">10 ballik baho</div>
-                        <div id="res-grade10" class="stat-value" style="color: var(--accent-hover);">0 / 10</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">To'g'ri javoblar</div>
-                        <div id="res-correct" class="stat-value">0 / 0</div>
-                    </div>
-                </div>
-
-                <div style="margin-top: 24px;">
-                    <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 12px;">Savollar bo'yicha batafsil tahlil</h3>
-                    <div id="res-review-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
-                </div>
-
-                <div style="margin-top: 24px; text-align: center;">
-                    <button type="button" class="btn btn-primary" onclick="switchMainView('student-login')">
-                        Bosh sahifaga qaytish
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. O'QITUVCHI (ADMIN) KIRISH PAROLI OYNASI -->
-        <section id="view-admin-login" class="card hidden" style="max-width: 440px; margin: 30px auto;">
-            <div style="text-align: center; margin-bottom: 20px;">
-                <div style="width: 52px; height: 52px; border-radius: 14px; background: var(--primary-light); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                </div>
-                <h2 style="font-size: 1.3rem; font-weight: 800;">O'qituvchi (Admin) Paneliga Kirish</h2>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-                    O'quvchilarni ro'yxatga olish, sinf kesimida alohida katakli natijalarni ko'rish va test yuklash uchun kiring.
-                </p>
-            </div>
-
-            <form onsubmit="handleAdminLogin(event)">
-                <div class="form-group">
-                    <label for="admin-pass-input">Admin paroli</label>
-                    <input type="password" id="admin-pass-input" placeholder="Parolni kiriting..." required>
-                    <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
-                        Standart parol: <strong>admin2026</strong>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Kirish</button>
-            </form>
-        </section>
-
-        <!-- 5. O'QITUVCHI (ADMIN) BOSHQARUV PANELI -->
-        <section id="view-admin-panel" class="hidden">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
-                <div>
-                    <h2 style="font-size: 1.35rem; font-weight: 800;">O'qituvchi Boshqaruv Paneli</h2>
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">O'quvchilar ro'yxati • Sinf kesimida alohida katakli natijalar • Fayldan CHSB test yaratish</p>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="switchMainView('student-login')">Chiqish</button>
-            </div>
-
-            <!-- ADMIN TABLARI -->
-            <div class="admin-tabs">
-                <button type="button" id="tab-btn-class-results" class="tab-btn active" onclick="switchAdminTab('class-results')">
-                    📊 Sinf kesimida natijalar (Kataklar)
-                </button>
-                <button type="button" id="tab-btn-students" class="tab-btn" onclick="switchAdminTab('students')">
-                    👨‍🎓 O'quvchilar ro'yxati (<span id="students-count-pill">0</span>)
-                </button>
-                <button type="button" id="tab-btn-upload" class="tab-btn" onclick="switchAdminTab('upload')">
-                    📄 Fayldan test yaratish
-                </button>
-                <button type="button" id="tab-btn-bank" class="tab-btn" onclick="switchAdminTab('bank')">
-                    📚 Savollar bazasi (<span id="bank-count-pill">0</span>)
-                </button>
-            </div>
-
-            <!-- TAB 1: SINF KESIMIDA O'QUVCHI NATIJALARI — ALOHIDA KATAKLARDA -->
-            <div id="admin-tab-class-results" class="card">
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
-                    <div>
-                        <h3 style="font-size: 1.15rem; font-weight: 800;">Sinf kesimida o'quvchilar natijalari (Alohida kataklarda)</h3>
-                        <p style="font-size: 0.84rem; color: var(--text-muted);">Har bir o'quvchining Informatika va Sun'iy intellekt fanlaridan natijasi alohida katakda aks etadi.</p>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                        <button type="button" id="btn-view-table" class="btn btn-primary btn-sm" onclick="setClassResultsViewMode('table')">
-                            ⊞ Jadval kataklari
-                        </button>
-                        <button type="button" id="btn-view-cards" class="btn btn-outline btn-sm" onclick="setClassResultsViewMode('cards')">
-                            ☷ Alohida karta kataklari
-                        </button>
-                        <button type="button" class="btn btn-accent btn-sm" onclick="exportClassMatrixCSV()">
-                            📥 Excel (CSV) yuklab olish
-                        </button>
-                    </div>
-                </div>
-
-                <!-- SINF, HARF VA CHORAK FILTRLARI -->
-                <div class="form-grid" style="background: #f8fafc; padding: 14px; border-radius: var(--radius-md); border: 1.5px solid var(--border-soft);">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="cr-grade">Sinf (5–11)</label>
-                        <select id="cr-grade" onchange="renderClassResultsMatrix()">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Sinf:</label>
+                        <select id="newTestClass">
                             <option value="5">5-sinf</option>
                             <option value="6">6-sinf</option>
                             <option value="7">7-sinf</option>
                             <option value="8">8-sinf</option>
-                            <option value="9" selected>9-sinf</option>
+                            <option value="9">9-sinf</option>
                             <option value="10">10-sinf</option>
                             <option value="11">11-sinf</option>
                         </select>
                     </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="cr-letter">Sinf harfi</label>
-                        <select id="cr-letter" onchange="renderClassResultsMatrix()">
-                            <option value="A" selected>"A" sinf</option>
-                            <option value="B">"B" sinf</option>
-                            <option value="D">"D" sinf</option>
-                        </select>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="cr-quarter">Chorak</label>
-                        <select id="cr-quarter" onchange="renderClassResultsMatrix()">
-                            <option value="1-chorak" selected>1-chorak</option>
-                            <option value="2-chorak">2-chorak</option>
-                            <option value="3-chorak">3-chorak</option>
-                            <option value="4-chorak">4-chorak</option>
-                        </select>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="cr-search">O'quvchini qidirish</label>
-                        <input type="text" id="cr-search" placeholder="F.I.Sh. yozing..." oninput="renderClassResultsMatrix()">
-                    </div>
-                </div>
-
-                <!-- SINF STATISTIKA KATAKLARI -->
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-label">Sinfdagi o'quvchilar</div>
-                        <div id="cr-stat-total" class="stat-value">0</div>
-                    </div>
-                    <div class="stat-card" style="border-color: var(--primary-border); background: var(--primary-light);">
-                        <div class="stat-label" style="color: var(--primary);">1. Informatika topshirgan / O'rtacha</div>
-                        <div id="cr-stat-inf" class="stat-value" style="color: var(--primary); font-size: 1.3rem;">0 / 0%</div>
-                    </div>
-                    <div class="stat-card" style="border-color: #99f6e4; background: var(--accent-light);">
-                        <div class="stat-label" style="color: var(--accent-hover);">2. Sun'iy intellekt topshirgan / O'rtacha</div>
-                        <div id="cr-stat-ai" class="stat-value" style="color: var(--accent-hover); font-size: 1.3rem;">0 / 0%</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Sinf umumiy o'rtacha bahosi</div>
-                        <div id="cr-stat-avg10" class="stat-value">0.0 / 10</div>
-                    </div>
-                </div>
-
-                <!-- 1-KO'RINISH: JADVAL KATAKLARI (EXCEL USLUBIDA) -->
-                <div id="cr-table-container" class="excel-grid-wrap">
-                    <table class="excel-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 48px; text-align: center;">№</th>
-                                <th style="min-width: 210px;">O'quvchi F.I.Sh. (ID)</th>
-                                <th class="sub-inf" style="min-width: 210px;">1-fan: Informatika (Katak)</th>
-                                <th class="sub-ai" style="min-width: 210px;">2-fan: Sun'iy intellekt (Katak)</th>
-                                <th style="min-width: 120px; text-align: center;">O'rtacha (10 ballik)</th>
-                                <th style="min-width: 130px; text-align: center;">Amallar</th>
-                            </tr>
-                        </thead>
-                        <tbody id="cr-matrix-tbody"></tbody>
-                    </table>
-                </div>
-
-                <!-- 2-KO'RINISH: ALOHIDA KARTA KATAKLARI (GRID) -->
-                <div id="cr-cards-container" class="student-cells-grid hidden"></div>
-            </div>
-
-            <!-- TAB 2: O'QUVCHILARNI RO'YXATGA OLISH -->
-            <div id="admin-tab-students" class="card hidden">
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
-                    <div>
-                        <h3 style="font-size: 1.15rem; font-weight: 800;">O'quvchilarni ro'yxatga olish</h3>
-                        <p style="font-size: 0.84rem; color: var(--text-muted);">Har bir sinf va harf kesimida o'quvchilarni bitta-bitta, ko'plab matn orqali yoki fayldan ro'yxatga qo'shing.</p>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-                        <label style="display: inline-flex; align-items: center; gap: 6px; text-transform: none; font-size: 0.84rem; background: #f8fafc; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer;">
-                            <input type="checkbox" id="chk-allow-retake" onchange="toggleAllowRetake(this.checked)">
-                            <span>Qayta topshirishga ruxsat berish</span>
-                        </label>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="promptClearAllStudents()">🗑 Ro'yxatni tozalash</button>
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; margin-bottom: 22px;">
-                    <!-- A) BITTA-BITTA RO'YXATGA OLISH -->
-                    <div style="background: #f8fafc; border: 1.5px solid var(--border-soft); border-radius: var(--radius-md); padding: 16px;">
-                        <div style="font-weight: 800; font-size: 0.95rem; color: var(--primary); margin-bottom: 12px;">
-                            1-usul: Bitta o'quvchini ro'yxatga qo'shish
-                        </div>
-                        <form onsubmit="handleAddSingleStudent(event)">
-                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 10px;">
-                                <div class="form-group" style="margin-bottom: 0;">
-                                    <label for="reg-single-grade">Sinf</label>
-                                    <select id="reg-single-grade">
-                                        <option value="5">5-sinf</option>
-                                        <option value="6">6-sinf</option>
-                                        <option value="7">7-sinf</option>
-                                        <option value="8">8-sinf</option>
-                                        <option value="9" selected>9-sinf</option>
-                                        <option value="10">10-sinf</option>
-                                        <option value="11">11-sinf</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom: 0;">
-                                    <label for="reg-single-letter">Sinf harfi</label>
-                                    <select id="reg-single-letter">
-                                        <option value="A" selected>"A" sinf</option>
-                                        <option value="B">"B" sinf</option>
-                                        <option value="D">"D" sinf</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="reg-single-name">O'quvchi F.I.Sh. *</label>
-                                <input type="text" id="reg-single-name" placeholder="Masalan: Abdullayev Sardorbek Olimovich" required>
-                            </div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%;">+ Ro'yxatga qo'shish</button>
-                        </form>
-                    </div>
-
-                    <!-- B) KO'PLAB O'QUVCHILARNI BIRDANIGA RO'YXATGA OLISH -->
-                    <div style="background: #f8fafc; border: 1.5px solid var(--border-soft); border-radius: var(--radius-md); padding: 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                            <span style="font-weight: 800; font-size: 0.95rem; color: var(--accent-hover);">2-usul: Ko'plab o'quvchilarni birdaniga kiritish</span>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('roster-file-input').click()">📂 Fayldan (.txt/.csv)</button>
-                            <input type="file" id="roster-file-input" accept=".txt,.csv" class="hidden" onchange="handleRosterFileUpload(event)">
-                        </div>
-                        <form onsubmit="handleAddBulkStudents(event)">
-                            <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 10px;">
-                                <div class="form-group" style="margin-bottom: 0;">
-                                    <label for="reg-bulk-grade">Sinf</label>
-                                    <select id="reg-bulk-grade">
-                                        <option value="5">5-sinf</option>
-                                        <option value="6">6-sinf</option>
-                                        <option value="7">7-sinf</option>
-                                        <option value="8">8-sinf</option>
-                                        <option value="9" selected>9-sinf</option>
-                                        <option value="10">10-sinf</option>
-                                        <option value="11">11-sinf</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom: 0;">
-                                    <label for="reg-bulk-letter">Sinf harfi</label>
-                                    <select id="reg-bulk-letter">
-                                        <option value="A" selected>"A" sinf</option>
-                                        <option value="B">"B" sinf</option>
-                                        <option value="D">"D" sinf</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="reg-bulk-names">Har bir qatorda 1 ta o'quvchi F.I.Sh. yozing *</label>
-                                <textarea id="reg-bulk-names" rows="3" placeholder="1. Karimov Jasurbek&#10;2. Tursunova Madinaxon&#10;3. Raximov Dostonbek" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-accent" style="width: 100%;">✓ Barchasini ro'yxatga olish</button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- RO'YXATGA OLINGAN O'QUVCHILAR JADVALI -->
-                <div style="border-top: 1px solid var(--border-soft); padding-top: 16px;">
-                    <div class="form-grid" style="background: #f8fafc; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-soft);">
-                        <select id="roster-filter-grade" onchange="renderStudentsRosterTable()">
-                            <option value="ALL">Barcha sinflar (5–11)</option>
-                            <option value="5">5-sinf</option>
-                            <option value="6">6-sinf</option>
-                            <option value="7">7-sinf</option>
-                            <option value="8">8-sinf</option>
-                            <option value="9" selected>9-sinf</option>
-                            <option value="10">10-sinf</option>
-                            <option value="11">11-sinf</option>
-                        </select>
-                        <select id="roster-filter-letter" onchange="renderStudentsRosterTable()">
-                            <option value="ALL">Barcha harflar (A, B, D)</option>
-                            <option value="A">"A" sinf</option>
-                            <option value="B">"B" sinf</option>
-                            <option value="D">"D" sinf</option>
-                        </select>
-                        <input type="text" id="roster-filter-search" placeholder="O'quvchi ismi yoki ID bo'yicha qidirish..." oninput="renderStudentsRosterTable()">
-                    </div>
-
-                    <div class="excel-grid-wrap">
-                        <table class="excel-table">
-                            <thead>
-                                <tr>
-                                    <th style="width: 48px; text-align: center;">№</th>
-                                    <th style="width: 110px;">O'quvchi ID</th>
-                                    <th style="width: 100px;">Sinf</th>
-                                    <th>O'quvchi F.I.Sh.</th>
-                                    <th style="width: 170px; text-align: center;">Amallar</th>
-                                </tr>
-                            </thead>
-                            <tbody id="roster-tbody"></tbody>
-                        </table>
+                    <div class="form-group">
+                        <label>Vaqt (daqiqa):</label>
+                        <input type="number" id="newTestDuration" value="20" min="1">
                     </div>
                 </div>
             </div>
+            <div class="form-group">
+                <label>Savollarni kiriting (har bir savol orasida bo'sh qator qoldiring, to'g'ri javob oldiga * qo'ying):</label>
+                <textarea id="newTestRaw" rows="8" placeholder="1. Kompyuterning asosiy qurilmasi nima?
+*Protsessor
+Printer
+Skaner
+Kalonka
 
-            <!-- TAB 3: FAYLDAN AVTOMATIK CHSB TESTI YARATISH -->
-            <div id="admin-tab-upload" class="card hidden">
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px;">
-                    <div>
-                        <h3 style="font-size: 1.1rem; font-weight: 800;">Tayyor fayldan CHSB testini yaratish</h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);">Word (.docx), Excel (.csv) yoki .txt faylni yuklang — savollar birma-bir kiritilmasdan avtomatik test yaratiladi.</p>
-                    </div>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleDocx()">⬇ Namuna Word (.docx)</button>
-                        <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleTxt()">⬇ Namuna (.txt)</button>
-                    </div>
-                </div>
-
-                <div style="background: #f8fafc; border: 1.5px solid var(--border-soft); border-radius: var(--radius-md); padding: 16px; margin-bottom: 18px;">
-                    <div style="font-size: 0.82rem; font-weight: 800; color: var(--primary); margin-bottom: 10px; text-transform: uppercase;">
-                        1-qadam: Fan, Sinf va Chorakni belgilang
-                    </div>
-                    <div class="form-grid" style="margin-bottom: 0;">
-                        <div class="form-group" style="margin-bottom: 0;">
-                            <label for="up-subject">Fan nomi (1 yoki 2-fan)</label>
-                            <select id="up-subject">
-                                <option value="Informatika">1. Informatika</option>
-                                <option value="Sun'iy intellekt" selected>2. Sun'iy intellekt</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom: 0;">
-                            <label for="up-grade">Sinf (5–11)</label>
-                            <select id="up-grade">
-                                <option value="5">5-sinf</option>
-                                <option value="6">6-sinf</option>
-                                <option value="7">7-sinf</option>
-                                <option value="8">8-sinf</option>
-                                <option value="9" selected>9-sinf</option>
-                                <option value="10">10-sinf</option>
-                                <option value="11">11-sinf</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom: 0;">
-                            <label for="up-quarter">Chorak</label>
-                            <select id="up-quarter">
-                                <option value="1-chorak" selected>1-chorak</option>
-                                <option value="2-chorak">2-chorak</option>
-                                <option value="3-chorak">3-chorak</option>
-                                <option value="4-chorak">4-chorak</option>
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom: 0;">
-                            <label for="up-points">Har bir savol bali</label>
-                            <input type="number" id="up-points" value="2" min="1" max="10">
-                        </div>
-                    </div>
-                </div>
-
-                <div id="drop-zone" class="drop-zone" onclick="document.getElementById('file-input').click()">
-                    <input type="file" id="file-input" accept=".docx,.txt,.csv,.json" class="hidden" onchange="handleFileSelect(event)">
-                    <div style="width: 48px; height: 48px; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                    </div>
-                    <div style="font-size: 1rem; font-weight: 800; color: var(--text-main);">
-                        2-qadam: Word (.docx), Excel (.csv) yoki .txt faylni shu yerga tashlang yoki bosing
-                    </div>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; max-width: 580px; margin-left: auto; margin-right: auto;">
-                        To'g'ri javobni <strong>*B) variant</strong> kabi yulduzcha bilan, Wordda <strong>Qalin (Bold)</strong> shriftda yoki ostida <strong>Javob: B</strong> shaklida belgilang.
-                    </div>
-                </div>
-
-                <div id="preview-box" class="hidden" style="margin-top: 22px; background: var(--warning-light); border: 1.5px solid #fcd34d; border-radius: var(--radius-md); padding: 18px;">
-                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
-                        <div>
-                            <div style="font-weight: 800; font-size: 1rem; color: var(--text-main);">O'qilgan savollarni tekshirish</div>
-                            <div id="preview-meta" style="font-size: 0.82rem; color: var(--text-muted);"></div>
-                        </div>
-                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                            <button type="button" class="btn btn-outline btn-sm" onclick="clearPreview()">Bekor qilish</button>
-                            <button type="button" class="btn btn-primary btn-sm" onclick="commitPreviewQuestions(true)">Almashtirib yaratish</button>
-                            <button type="button" class="btn btn-accent btn-sm" onclick="commitPreviewQuestions(false)">✓ Bazaga qo'shish</button>
-                        </div>
-                    </div>
-                    <div id="preview-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto;"></div>
-                </div>
+2. 1 bayt necha bitga teng?
+4 bit
+*8 bit
+16 bit
+32 bit"></textarea>
             </div>
+            <button id="saveTestBtn" class="btn btn-success">Testni bazaga saqlash</button>
 
-            <!-- TAB 4: SAVOLLAR BAZASI -->
-            <div id="admin-tab-bank" class="card hidden">
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
-                    <div>
-                        <h3 style="font-size: 1.1rem; font-weight: 800;">Bazadagi CHSB savollari</h3>
-                        <p style="font-size: 0.84rem; color: var(--text-muted);">Yuklangan barcha savollar ro'yxati (9-sinf Sun'iy intellekt 1-chorakning 20 ta savoli oldindan yuklangan).</p>
-                    </div>
-                    <button type="button" class="btn btn-danger btn-sm" onclick="promptClearAllQuestions()">
-                        🗑 Barcha savollarni o'chirish
-                    </button>
-                </div>
+            <h3 style="margin-top:2rem; margin-bottom:0.5rem;">Mavjud testlar</h3>
+            <div id="existingTestsList"></div>
+        </div>
 
-                <div class="form-grid" style="background: #f8fafc; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-soft);">
-                    <select id="bank-filter-subj" onchange="renderQuestionBank()">
-                        <option value="ALL">Barcha fanlar (1. Informatika &amp; 2. Sun'iy intellekt)</option>
-                        <option value="Informatika">1. Informatika</option>
-                        <option value="Sun'iy intellekt">2. Sun'iy intellekt</option>
-                    </select>
-                    <select id="bank-filter-grade" onchange="renderQuestionBank()">
-                        <option value="ALL">Barcha sinflar (5–11)</option>
-                        <option value="5">5-sinf</option>
-                        <option value="6">6-sinf</option>
-                        <option value="7">7-sinf</option>
-                        <option value="8">8-sinf</option>
-                        <option value="9">9-sinf</option>
-                        <option value="10">10-sinf</option>
-                        <option value="11">11-sinf</option>
-                    </select>
-                    <select id="bank-filter-quarter" onchange="renderQuestionBank()">
-                        <option value="ALL">Barcha choraklar</option>
-                        <option value="1-chorak">1-chorak</option>
-                        <option value="2-chorak">2-chorak</option>
-                        <option value="3-chorak">3-chorak</option>
-                        <option value="4-chorak">4-chorak</option>
-                    </select>
-                </div>
-
-                <div id="bank-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        <!-- TAB 3: NATIJALAR -->
+        <div id="resultsTab" class="tab-content hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:10px;">
+                <select id="filterResultClass" style="width:auto;">
+                    <option value="all">Barcha sinflar</option>
+                    <option value="5">5-sinf</option>
+                    <option value="6">6-sinf</option>
+                    <option value="7">7-sinf</option>
+                    <option value="8">8-sinf</option>
+                    <option value="9">9-sinf</option>
+                    <option value="10">10-sinf</option>
+                    <option value="11">11-sinf</option>
+                </select>
+                <button id="exportResultsBtn" class="btn btn-success" style="padding:0.5rem 1rem; font-size:0.9rem;">Natijalarni Excel (CSV) yuklash</button>
             </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        CHSB Elektron Baholash Tizimi • O'quvchilar ro'yxati va Sinf kesimida alohida katakli natijalar platformasi
-    </footer>
-
-    <!-- TASDIQLASH VA TAHRIRLASH MODALI -->
-    <div id="confirm-modal" class="modal-backdrop hidden">
-        <div class="modal-box">
-            <h3 id="modal-title" style="font-size: 1.15rem; font-weight: 800; margin-bottom: 8px;">Tasdiqlash</h3>
-            <div id="modal-body" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;"></div>
-            <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">Bekor qilish</button>
-                <button type="button" id="modal-ok-btn" class="btn btn-primary btn-sm">Tasdiqlash</button>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sinf</th>
+                            <th>F.I.Sh</th>
+                            <th>Test</th>
+                            <th>Natija</th>
+                            <th>Foiz</th>
+                            <th>Sana</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody"></tbody>
+                </table>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- TOAST XABARLAR -->
-    <div id="toast-container" class="toast-container"></div>
+<!-- FIREBASE SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, push, onValue, remove, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    <!-- ==================== 100% OFFLINE VA MUSTAQIL JAVASCRIPT ==================== -->
-    <script>
-        (function () {
-            'use strict';
+    const firebaseConfig = {
+        apiKey: "AIzaSyC94w-8WnKEI5ycToN7oEXlnqpGYKULvA4",
+        authDomain: "chsb-platforma.firebaseapp.com",
+        databaseURL: "https://chsb-platforma-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "chsb-platforma",
+        storageBucket: "chsb-platforma.firebasestorage.app",
+        messagingSenderId: "444481800839",
+        appId: "1:444481800839:web:f826223bbe8da53fe08622",
+        measurementId: "G-DV5DCM1F6S"
+    };
 
-            // 1. XAVFSIZ XOTIRA (localStorage + xotira zaxirasi)
-            const memoryFallback = {};
-            const SafeStorage = {
-                get(key) {
-                    try {
-                        return window.localStorage.getItem(key);
-                    } catch (e) {
-                        return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
-                    }
-                },
-                set(key, value) {
-                    memoryFallback[key] = value;
-                    try {
-                        window.localStorage.setItem(key, value);
-                    } catch (e) {}
-                }
-            };
+    const TEACHER_EMAIL = "teacher@chsb.uz";
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
 
-            const KEYS = {
-                STUDENTS: 'chsb_students_roster_v2',
-                QUESTIONS: 'chsb_questions_bank_v2',
-                RESULTS: 'chsb_results_records_v2',
-                SETTINGS: 'chsb_platform_settings_v2'
-            };
+    // O'qituvchini tizimdan chiqarmasdan yangi o'quvchi yaratish uchun ikkilamchi ilova
+    const secondaryApp = initializeApp(firebaseConfig, "Secondary");
+    const secondaryAuth = getAuth(secondaryApp);
 
-            // 2. BOSHLANG'ICH NAMUNA O'QUVCHILAR RO'YXATI (9-A, 9-B, 8-A)
-            const INITIAL_STUDENTS = [
-                { id: 'ST-9A01', grade: '9', letter: 'A', name: 'Abdullayev Sardorbek Olimovich' },
-                { id: 'ST-9A02', grade: '9', letter: 'A', name: 'Karimova Madinaxon Rustamovna' },
-                { id: 'ST-9A03', grade: '9', letter: 'A', name: 'Tursunov Jasurbek Alisherovich' },
-                { id: 'ST-9A04', grade: '9', letter: 'A', name: 'Xolmatova Sevinch Bahodirovna' },
-                { id: 'ST-9A05', grade: '9', letter: 'A', name: 'Raximov Dostonbek Shavkatovich' },
-                { id: 'ST-9B01', grade: '9', letter: 'B', name: 'Ismoilov Bekzod Farhodovich' },
-                { id: 'ST-9B02', grade: '9', letter: 'B', name: 'Yusupova Dilnoza Akmalovna' },
-                { id: 'ST-9B03', grade: '9', letter: 'B', name: 'Qodirov Azizbek Dilshodovich' },
-                { id: 'ST-8A01', grade: '8', letter: 'A', name: 'Ergashev Jamshidbek Umidovich' },
-                { id: 'ST-8A02', grade: '8', letter: 'A', name: 'Mirzayeva Zilola Kamolovna' }
-            ];
+    let currentUserProfile = null;
+    let allUsers = {};
+    let allTests = {};
+    let allResults = {};
+    let currentTest = null;
+    let timerInterval = null;
 
-            // 3. 9-SINF SUN'IY INTELLEKT 1-CHORAK (20 TA TAYYOR SAVOL) + INFORMATIKA NAMUNA SAVOLLARI
-            const INITIAL_QUESTIONS = [
-                { id: 'ai9_1', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Sun'iy intellekt (AI) nima?", options: ["Kompyuter tizimlari faqat matematik hisob-kitoblarni bajaradi", "Kompyuter tizimlari inson aqliga o'xshash fikrlash va qarorlar qabul qilish qobiliyatiga ega", "Kompyuter tizimlari faqat tasvirlarni tahlil qiladi", "Kompyuter tizimlari atrof-muhitni boshqaradi"], correct: 1 },
-                { id: 'ai9_2', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Mashina o'rganish (ML) nima?", options: ["Insonni o'rgatish jarayoni", "Tizimlarning ma'lumotlarga asoslanib o'zini o'rgatishi", "Kompyuterlarni mantiqiy fikrlashga o'rgatish", "Hech biri"], correct: 1 },
-                { id: 'ai9_3', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Chuqur o'rganish (DL) qaysi texnologiyani ishlatadi?", options: ["Neural tarmoqlar", "Qaror daraxtlari", "Regressiya tahlili", "K-means klasterlash"], correct: 0 },
-                { id: 'ai9_4', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Kompyuter ko'rish (CV) nima?", options: ["Tasvir va videolarni tahlil qilish", "Tilni aniqlash", "Tizimning xatoliklarni tahlil qilish", "Matnlarni tarjima qilish"], correct: 0 },
-                { id: 'ai9_5', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Sun'iy intellekt proyektlarining birinchi bosqichi qanday?", options: ["Modelni sinovdan o'tkazish", "Ma'lumotlarni yig'ish va tayyorlash", "Muammoni aniqlash va talablarni belgilash", "Modelni ishlab chiqarishga qo'llash"], correct: 2 },
-                { id: 'ai9_6', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Proyekt siklida modelni baholash qaysi bosqichga tegishli?", options: ["Muammoni aniqlash", "Modelni qurish va o'rgatish", "Modelni baholash va sinovdan o'tkazish", "Modelni ishlab chiqarishga qo'llash"], correct: 2 },
-                { id: 'ai9_7', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Sun'iy intellekt proyektining yakuniy bosqichi nima?", options: ["Modelni qurish", "Ma'lumotlarni yig'ish", "Modelni ishlab chiqarishga qo'llash", "Ma'lumotlarni tozalash"], correct: 2 },
-                { id: 'ai9_8', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "AI yordamida san'at asarlarini yaratish qaysi texnologiya yordamida amalga oshiriladi?", options: ["GAN (Generative Adversarial Networks)", "CNN (Convolutional Neural Networks)", "RNN (Recurrent Neural Networks)", "KNN (K-Nearest Neighbors)"], correct: 0 },
-                { id: 'ai9_9', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "AI tomonidan chizilgan rasmlarni yaratish jarayonida ishlatiladigan texnologiyalar qanday?", options: ["Ma'lumotlarni tozalash", "Modelni sinovdan o'tkazish", "Yaratish va tahrir qilish", "Regressiya tahlili"], correct: 2 },
-                { id: 'ai9_10', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "AI atrof-muhitni qanday himoya qilishda yordam beradi?", options: ["Energiya tejash", "Resurslarni samarali boshqarish", "Iqlim o'zgarishlarini prognoz qilish", "Barchasi"], correct: 3 },
-                { id: 'ai9_11', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "AI texnologiyalari yordamida qaysi tizimlar ekologik monitoringni amalga oshiradi?", options: ["Smart shahar tizimlari", "Avtonom transport vositalari", "Harakatni boshqarish tizimlari", "Regressiya tahlili"], correct: 0 },
-                { id: 'ai9_12', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Avtonom transport vositalari qaysi texnologiya yordamida harakat qiladi?", options: ["AI yordamida", "Yalpi mantiqiy analiz", "Dasturlash tili", "Qattiq kodlash"], correct: 0 },
-                { id: 'ai9_13', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "AI yordamida harakatni tahlil qilishda qaysi metodlardan foydalaniladi?", options: ["Regressiya tahlili", "Klasterlash", "Yuqori aniqlikdagi sensorlar va kameralar", "Hech biri"], correct: 2 },
-                { id: 'ai9_14', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "DeepFake texnologiyasi nima?", options: ["Insonlarni chinakam chizish", "Soxta tasvir va videolar yaratish", "Realistik o'yinlar yaratish", "O'z-o'zini boshqaruvchi mashinalarni yaratish"], correct: 1 },
-                { id: 'ai9_15', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "DeepFake texnologiyasining asosiy xavfi nima?", options: ["Axborot manipulyatsiyasi", "Ma'lumotlar oqimi", "Ma'lumotlar tozalash", "Hech biri"], correct: 0 },
-                { id: 'ai9_16', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Python dasturlash tilida qaysi sintaksis xato?", options: ["x = 10", "if x > 5: print(x)", "for x in range(5):", "int = 5 10"], correct: 3 },
-                { id: 'ai9_17', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Python’da print() funksiyasini qanday ishlatamiz?", options: ['printf("Hello")', 'echo("Hello")', 'print("Hello")', 'show("Hello")'], correct: 2 },
-                { id: 'ai9_18', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Python’da qaysi ma'lumot turi butun sonni ifodalaydi?", options: ["int", "float", "str", "list"], correct: 0 },
-                { id: 'ai9_19', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: "Python’da ro'yxatni yaratish sintaksisi qanday?", options: ["{1, 2, 3}", "(1, 2, 3)", "[1, 2, 3]", "1, 2, 3"], correct: 2 },
-                { id: 'ai9_20', subject: "Sun'iy intellekt", grade: '9', quarter: '1-chorak', points: 2, text: 'Quyidagi kodning natijasini aniqlang:\nx = 5\nif x > 0:\n    print("Musbat")\nelse:\n    print("Manfiy")', options: ["Musbat", "Manfiy", "Hech narsa chiqmaydi", "Hato"], correct: 0 },
-                // 9-sinf Informatika 1-chorak namuna savollari
-                { id: 'inf9_1', subject: "Informatika", grade: '9', quarter: '1-chorak', points: 2, text: "Axborotning eng kichik o'lchov birligi nima?", options: ["Bayt", "Bit", "Kilobayt", "Megabayt"], correct: 1 },
-                { id: 'inf9_2', subject: "Informatika", grade: '9', quarter: '1-chorak', points: 2, text: "1 Megabayt necha Kilobaytga teng?", options: ["1000 KB", "512 KB", "1024 KB", "2048 KB"], correct: 2 },
-                { id: 'inf9_3', subject: "Informatika", grade: '9', quarter: '1-chorak', points: 2, text: "HTML hujjatida eng katta sarlavha tegi qaysi?", options: ["<h6>", "<head>", "<h1>", "<title>"], correct: 2 },
-                { id: 'inf9_4', subject: "Informatika", grade: '9', quarter: '1-chorak', points: 2, text: "Python dasturlash tilida foydalanuvchidan ma'lumot kiritish funksiyasi qaysi?", options: ["print()", "input()", "read()", "get()"], correct: 1 },
-                { id: 'inf9_5', subject: "Informatika", grade: '9', quarter: '1-chorak', points: 2, text: "Kompyuter tarmoqlarida IP-manzil nima uchun xizmat qiladi?", options: ["Qurilmani tarmoqda noyob aniqlash uchun", "Ekran yorqinligini sozlash uchun", "Fayllarni arxivlash uchun", "Matn terish uchun"], correct: 0 }
-            ];
+    // Kirish tugmasi
+    document.getElementById("loginSubmitBtn").addEventListener("click", async () => {
+        let login = document.getElementById("loginInput").value.trim().toLowerCase();
+        const password = document.getElementById("passwordInput").value.trim();
+        const errBox = document.getElementById("loginError");
+        errBox.classList.add("hidden");
 
-            // Ilova holati
-            const state = {
-                isAdminAuthenticated: false,
-                classResultsViewMode: 'table', // 'table' | 'cards'
-                exam: {
-                    student: null,
-                    subject: '',
-                    quarter: '',
-                    questions: [],
-                    currentIndex: 0,
-                    answers: {},
-                    secondsLeft: 20 * 60,
-                    timerId: null
-                },
-                parsedPreview: []
-            };
+        if (!login || !password) {
+            errBox.textContent = "Login va parolni kiriting!";
+            errBox.classList.remove("hidden");
+            return;
+        }
 
-            // ==================== MA'LUMOTLARNI YUKLASH VA SAQLASH ====================
-            function loadStudents() {
-                const raw = SafeStorage.get(KEYS.STUDENTS);
-                if (!raw) {
-                    SafeStorage.set(KEYS.STUDENTS, JSON.stringify(INITIAL_STUDENTS));
-                    return [...INITIAL_STUDENTS];
-                }
-                try {
-                    const parsed = JSON.parse(raw);
-                    return Array.isArray(parsed) ? parsed : [];
-                } catch (e) {
-                    return [];
-                }
-            }
+        // Agar @ belgisi yozilmagan bo'lsa, avtomatik @chsb.uz qo'shamiz
+        if (!login.includes("@")) {
+            login = `${login}@chsb.uz`;
+        }
 
-            function saveStudents(list) {
-                SafeStorage.set(KEYS.STUDENTS, JSON.stringify(list));
-                updateAdminPills();
-                onStudentClassChange();
-            }
+        try {
+            await signInWithEmailAndPassword(auth, login, password);
+        } catch (err) {
+            errBox.textContent = "Login yoki parol noto'g'ri!";
+            errBox.classList.remove("hidden");
+        }
+    });
 
-            function loadQuestions() {
-                const raw = SafeStorage.get(KEYS.QUESTIONS);
-                if (!raw) {
-                    SafeStorage.set(KEYS.QUESTIONS, JSON.stringify(INITIAL_QUESTIONS));
-                    return [...INITIAL_QUESTIONS];
-                }
-                try {
-                    const parsed = JSON.parse(raw);
-                    return Array.isArray(parsed) ? parsed : [];
-                } catch (e) {
-                    return [];
-                }
-            }
+    document.getElementById("passwordInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") document.getElementById("loginSubmitBtn").click();
+    });
 
-            function saveQuestions(list) {
-                SafeStorage.set(KEYS.QUESTIONS, JSON.stringify(list));
-                updateAdminPills();
-                refreshStudentStatus();
-            }
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        signOut(auth);
+    });
 
-            function loadResults() {
-                const raw = SafeStorage.get(KEYS.RESULTS);
-                if (!raw) return [];
-                try {
-                    const parsed = JSON.parse(raw);
-                    return Array.isArray(parsed) ? parsed : [];
-                } catch (e) {
-                    return [];
-                }
-            }
+    // Foydalanuvchi holatini kuzatish
+    onAuthStateChanged(auth, async (user) => {
+        hideAllViews();
+        if (!user) {
+            document.getElementById("loginView").classList.remove("hidden");
+            document.getElementById("userBadge").textContent = "Tizimga kirilmagan";
+            document.getElementById("logoutBtn").classList.add("hidden");
+            return;
+        }
 
-            function saveResults(list) {
-                SafeStorage.set(KEYS.RESULTS, JSON.stringify(list));
-                updateAdminPills();
-            }
+        document.getElementById("logoutBtn").classList.remove("hidden");
 
-            function loadSettings() {
-                const raw = SafeStorage.get(KEYS.SETTINGS);
-                if (!raw) return { allowRetake: false };
-                try {
-                    return JSON.parse(raw);
-                } catch (e) {
-                    return { allowRetake: false };
-                }
-            }
+        // Ma'lumotlarni yuklash
+        onValue(ref(db, "tests"), (snap) => {
+            allTests = snap.val() || {};
+            if (user.email === TEACHER_EMAIL) renderTestsAdmin();
+            else updateStudentTests();
+        });
 
-            function saveSettings(obj) {
-                SafeStorage.set(KEYS.SETTINGS, JSON.stringify(obj));
-            }
+        onValue(ref(db, "results"), (snap) => {
+            allResults = snap.val() || {};
+            if (user.email === TEACHER_EMAIL) renderResultsTable();
+        });
 
-            // ==================== YORDAMCHI FUNKSIYALAR ====================
-            function showToast(msg, type = 'info') {
-                const box = document.getElementById('toast-container');
-                const el = document.createElement('div');
-                el.className = `toast ${type}`;
-                el.textContent = msg;
-                box.appendChild(el);
-                setTimeout(() => {
-                    el.style.opacity = '0';
-                    el.style.transition = 'opacity 0.3s';
-                    setTimeout(() => el.remove(), 300);
-                }, 3400);
-            }
-
-            let modalCallback = null;
-            function openModal(title, bodyHtml, okLabel, onConfirm) {
-                document.getElementById('modal-title').textContent = title;
-                document.getElementById('modal-body').innerHTML = bodyHtml;
-                document.getElementById('modal-ok-btn').textContent = okLabel;
-                modalCallback = onConfirm;
-                document.getElementById('confirm-modal').classList.remove('hidden');
-            }
-
-            window.closeModal = function () {
-                document.getElementById('confirm-modal').classList.add('hidden');
-                modalCallback = null;
-            };
-
-            document.getElementById('modal-ok-btn').addEventListener('click', function () {
-                if (typeof modalCallback === 'function') {
-                    const fn = modalCallback;
-                    window.closeModal();
-                    fn();
-                } else {
-                    window.closeModal();
-                }
+        if (user.email === TEACHER_EMAIL) {
+            document.getElementById("userBadge").textContent = "O'qituvchi (Admin)";
+            document.getElementById("adminPanelView").classList.remove("hidden");
+            onValue(ref(db, "users"), (snap) => {
+                allUsers = snap.val() || {};
+                renderStudentsTable();
             });
-
-            function escapeHtml(str) {
-                return String(str)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
+        } else {
+            // O'quvchi profilini olish
+            const snap = await get(ref(db, `users/${user.uid}`));
+            currentUserProfile = snap.val();
+            if (!currentUserProfile) {
+                alert("O'quvchi ma'lumotlari topilmadi. O'qituvchiga murojaat qiling.");
+                signOut(auth);
+                return;
             }
+            document.getElementById("userBadge").textContent = `${currentUserProfile.grade}-sinf | ${currentUserProfile.name}`;
+            document.getElementById("welcomeStudentTitle").textContent = `Salom, ${currentUserProfile.name}!`;
+            document.getElementById("welcomeStudentSub").textContent = `Sinfingiz: ${currentUserProfile.grade}-sinf | Login: ${currentUserProfile.login}`;
+            document.getElementById("studentDashboardView").classList.remove("hidden");
+            updateStudentTests();
+        }
+    });
 
-            function generateStudentId(grade, letter, existingList) {
-                let num = existingList.filter(s => s.grade === grade && s.letter === letter).length + 1;
-                let candidate = `ST-${grade}${letter}${String(num).padStart(2, '0')}`;
-                while (existingList.some(s => s.id === candidate)) {
-                    num++;
-                    candidate = `ST-${grade}${letter}${String(num).padStart(2, '0')}`;
-                }
-                return candidate;
+    function hideAllViews() {
+        ["loginView", "studentDashboardView", "quizView", "resultView", "adminPanelView"].forEach(id => {
+            document.getElementById(id).classList.add("hidden");
+        });
+    }
+
+    // O'QUVCHI: Sinf testlarini chiqarish
+    function updateStudentTests() {
+        if (!currentUserProfile) return;
+        const sel = document.getElementById("studentTestSelect");
+        sel.innerHTML = '<option value="">-- Testni tanlang --</option>';
+        Object.entries(allTests).forEach(([id, test]) => {
+            if (test.grade === currentUserProfile.grade) {
+                const opt = document.createElement("option");
+                opt.value = id;
+                opt.textContent = `${test.title} (${test.questions.length} savol, ${test.duration} daqiqa)`;
+                sel.appendChild(opt);
             }
-
-            // 10 ballik baholash shkalasi
-            function calculateGrade10(percentage) {
-                if (percentage >= 93) return 10;
-                if (percentage >= 86) return 9;
-                if (percentage >= 79) return 8;
-                if (percentage >= 71) return 7;
-                if (percentage >= 64) return 6;
-                if (percentage >= 56) return 5;
-                if (percentage >= 46) return 4;
-                if (percentage >= 36) return 3;
-                if (percentage >= 21) return 2;
-                return 1;
-            }
-
-            function getScoreTierClass(percentage) {
-                if (percentage >= 86) return 'excellent';
-                if (percentage >= 71) return 'good';
-                if (percentage >= 56) return 'satisfactory';
-                return 'poor';
-            }
-
-            // ==================== SAHIFALAR ORASIDA O'TISH ====================
-            window.switchMainView = function (viewName) {
-                if (state.exam.timerId && viewName !== 'exam') {
-                    clearInterval(state.exam.timerId);
-                    state.exam.timerId = null;
-                }
-
-                const views = ['view-student-login', 'view-exam', 'view-result', 'view-admin-login', 'view-admin-panel'];
-                views.forEach(id => document.getElementById(id).classList.add('hidden'));
-
-                const navSt = document.getElementById('nav-student-btn');
-                const navAd = document.getElementById('nav-admin-btn');
-
-                if (viewName === 'student-login') {
-                    navSt.classList.add('active');
-                    navAd.classList.remove('active');
-                    document.getElementById('view-student-login').classList.remove('hidden');
-                    onStudentClassChange();
-                } else if (viewName === 'exam') {
-                    document.getElementById('view-exam').classList.remove('hidden');
-                } else if (viewName === 'result') {
-                    document.getElementById('view-result').classList.remove('hidden');
-                } else if (viewName === 'admin-login') {
-                    navAd.classList.add('active');
-                    navSt.classList.remove('active');
-                    if (state.isAdminAuthenticated) {
-                        window.switchMainView('admin-panel');
-                    } else {
-                        document.getElementById('view-admin-login').classList.remove('hidden');
-                    }
-                } else if (viewName === 'admin-panel') {
-                    navAd.classList.add('active');
-                    navSt.classList.remove('active');
-                    document.getElementById('view-admin-panel').classList.remove('hidden');
-                    document.getElementById('chk-allow-retake').checked = Boolean(loadSettings().allowRetake);
-                    updateAdminPills();
-                    renderClassResultsMatrix();
-                    renderStudentsRosterTable();
-                    renderQuestionBank();
-                }
-            };
-
-            // ==================== O'QUVCHI KIRISH OYNASI (RO'YXAT ASOSIDA) ====================
-            window.onStudentClassChange = function () {
-                document.getElementById('st-search-input').value = '';
-                filterStudentDropdown();
-                refreshStudentStatus();
-            };
-
-            window.filterStudentDropdown = function () {
-                const grade = document.getElementById('st-grade').value;
-                const letter = document.getElementById('st-letter').value;
-                const query = document.getElementById('st-search-input').value.trim().toLowerCase();
-
-                const allStudents = loadStudents();
-                const classStudents = allStudents
-                    .filter(s => s.grade === grade && s.letter === letter)
-                    .sort((a, b) => a.name.localeCompare(b.name));
-
-                const filtered = query
-                    ? classStudents.filter(s => s.name.toLowerCase().includes(query) || s.id.toLowerCase().includes(query))
-                    : classStudents;
-
-                document.getElementById('st-roster-count-badge').textContent = `${classStudents.length} nafar o'quvchi`;
-
-                const emptyMsg = document.getElementById('st-empty-roster-msg');
-                if (classStudents.length === 0) {
-                    emptyMsg.classList.remove('hidden');
-                } else {
-                    emptyMsg.classList.add('hidden');
-                }
-
-                const selectEl = document.getElementById('st-select-id');
-                const prevVal = selectEl.value;
-                selectEl.innerHTML = `<option value="">-- Ro'yxatdan F.I.Sh.ingizni tanlang (${filtered.length}) --</option>`;
-
-                filtered.forEach((st, i) => {
-                    const opt = document.createElement('option');
-                    opt.value = st.id;
-                    opt.textContent = `${i + 1}. ${st.name} (${st.id})`;
-                    selectEl.appendChild(opt);
-                });
-
-                if (filtered.some(s => s.id === prevVal)) {
-                    selectEl.value = prevVal;
-                } else if (filtered.length === 1 && query) {
-                    selectEl.value = filtered[0].id;
-                }
-            };
-
-            window.selectSubject = function (subj) {
-                document.getElementById('st-subject').value = subj;
-                const c1 = document.getElementById('card-subj-1');
-                const c2 = document.getElementById('card-subj-2');
-                if (subj === 'Informatika') {
-                    c1.classList.add('selected');
-                    c2.classList.remove('selected');
-                } else {
-                    c2.classList.add('selected');
-                    c1.classList.remove('selected');
-                }
-                refreshStudentStatus();
-            };
-
-            window.refreshStudentStatus = function () {
-                const grade = document.getElementById('st-grade').value;
-                const quarter = document.getElementById('st-quarter').value;
-                const subject = document.getElementById('st-subject').value;
-                const studentId = document.getElementById('st-select-id').value;
-
-                // 1. Savollar tayyorligini tekshirish
-                const matchingQs = loadQuestions().filter(q => q.grade === grade && q.quarter === quarter && q.subject === subject);
-                const banner = document.getElementById('st-status-banner');
-                const textEl = document.getElementById('st-status-text');
-                const badgeEl = document.getElementById('st-status-badge');
-
-                if (matchingQs.length > 0) {
-                    banner.className = 'status-banner ok';
-                    textEl.textContent = `${grade}-sinf • ${subject} • ${quarter} bo'yicha test tayyor.`;
-                    badgeEl.className = 'badge badge-green';
-                    badgeEl.textContent = `${matchingQs.length} ta savol`;
-                } else {
-                    banner.className = 'status-banner empty';
-                    textEl.textContent = `${grade}-sinf • ${subject} (${quarter}) uchun savollar yuklanmagan.`;
-                    badgeEl.className = 'badge badge-amber';
-                    badgeEl.textContent = `0 ta savol`;
-                }
-
-                // 2. O'quvchi ushbu fan va chorakni topshirgan-topshirmaganligini tekshirish
-                const attemptBanner = document.getElementById('st-attempt-banner');
-                const attemptText = document.getElementById('st-attempt-text');
-                const attemptBadge = document.getElementById('st-attempt-badge');
-
-                if (!studentId) {
-                    attemptBanner.classList.add('hidden');
-                    return;
-                }
-
-                const existingResult = loadResults().find(r =>
-                    r.studentId === studentId && r.subject === subject && r.quarter === quarter
-                );
-
-                if (existingResult) {
-                    const allowRetake = Boolean(loadSettings().allowRetake);
-                    attemptBanner.classList.remove('hidden');
-                    if (allowRetake) {
-                        attemptBanner.className = 'status-banner info';
-                        attemptText.textContent = `Siz bu fanni avval topshirgansiz (${existingResult.percentage}%, ${existingResult.grade10} ball). Qayta topshirishga ruxsat ochiq.`;
-                        attemptBadge.className = 'badge badge-blue';
-                        attemptBadge.textContent = 'Qayta topshirish mumkin';
-                    } else {
-                        attemptBanner.className = 'status-banner empty';
-                        attemptText.textContent = `Siz ${subject} (${quarter}) testini topshirib bo'lgansiz! Natija: ${existingResult.earnedPoints}/${existingResult.maxPoints} ball (${existingResult.percentage}%).`;
-                        attemptBadge.className = 'badge badge-amber';
-                        attemptBadge.textContent = 'Topshirilgan';
-                    }
-                } else {
-                    attemptBanner.classList.add('hidden');
-                }
-            };
-
-            window.handleStudentStart = function (e) {
-                e.preventDefault();
-                const studentId = document.getElementById('st-select-id').value;
-                const grade = document.getElementById('st-grade').value;
-                const letter = document.getElementById('st-letter').value;
-                const quarter = document.getElementById('st-quarter').value;
-                const subject = document.getElementById('st-subject').value;
-
-                if (!studentId) {
-                    showToast("Iltimos, ro'yxatdan o'z F.I.Sh.ingizni tanlang!", "error");
-                    return;
-                }
-
-                const student = loadStudents().find(s => s.id === studentId);
-                if (!student) {
-                    showToast("Tanlangan o'quvchi ro'yxatda topilmadi!", "error");
-                    return;
-                }
-
-                // Qayta topshirish cheklovini tekshirish
-                const existingResult = loadResults().find(r =>
-                    r.studentId === student.id && r.subject === subject && r.quarter === quarter
-                );
-                if (existingResult && !loadSettings().allowRetake) {
-                    showToast(`Siz ${subject} (${quarter}) testini allaqachon topshirgansiz! Qayta topshirish uchun o'qituvchiga murojaat qiling.`, "warning");
-                    return;
-                }
-
-                const matchingQs = loadQuestions().filter(q => q.grade === grade && q.quarter === quarter && q.subject === subject);
-                if (matchingQs.length === 0) {
-                    showToast(`${grade}-sinf "${subject}" (${quarter}) uchun test savollari mavjud emas!`, "warning");
-                    return;
-                }
-
-                state.exam.student = student;
-                state.exam.subject = subject;
-                state.exam.quarter = quarter;
-                state.exam.questions = matchingQs;
-                state.exam.currentIndex = 0;
-                state.exam.answers = {};
-                state.exam.secondsLeft = 20 * 60;
-
-                document.getElementById('exam-student-name').textContent = `${student.name} (${student.id})`;
-                document.getElementById('exam-meta-text').textContent = `${grade}-"${letter}" sinf • ${quarter}`;
-                const subjBadge = document.getElementById('exam-subj-badge');
-                subjBadge.textContent = subject;
-                subjBadge.className = subject === 'Informatika' ? 'badge badge-blue' : 'badge badge-teal';
-
-                window.switchMainView('exam');
-                renderExamQuestion();
-                startExamTimer();
-            };
-
-            // ==================== TEST TOPSHIRISH MANTIQI ====================
-            function startExamTimer() {
-                if (state.exam.timerId) clearInterval(state.exam.timerId);
-                updateTimerDisplay();
-                state.exam.timerId = setInterval(() => {
-                    state.exam.secondsLeft--;
-                    updateTimerDisplay();
-                    if (state.exam.secondsLeft <= 0) {
-                        clearInterval(state.exam.timerId);
-                        state.exam.timerId = null;
-                        showToast("Vaqt tugadi! Natijalar hisoblanmoqda...", "warning");
-                        finishExam();
-                    }
-                }, 1000);
-            }
-
-            function updateTimerDisplay() {
-                const s = Math.max(0, state.exam.secondsLeft);
-                const mins = String(Math.floor(s / 60)).padStart(2, '0');
-                const secs = String(s % 60).padStart(2, '0');
-                document.getElementById('timer-display').textContent = `${mins}:${secs}`;
-                const box = document.getElementById('exam-timer');
-                if (s <= 120) box.classList.add('danger');
-                else box.classList.remove('danger');
-            }
-
-            function renderExamQuestion() {
-                const idx = state.exam.currentIndex;
-                const total = state.exam.questions.length;
-                const q = state.exam.questions[idx];
-                const letters = ['A', 'B', 'C', 'D'];
-
-                document.getElementById('q-counter-label').textContent = `${idx + 1}-savol / ${total}`;
-                document.getElementById('q-points-label').textContent = `${q.points || 2} ball`;
-                document.getElementById('exam-q-text').textContent = `${idx + 1}. ${q.text}`;
-
-                const optContainer = document.getElementById('exam-options');
-                optContainer.innerHTML = '';
-
-                q.options.forEach((optText, oIdx) => {
-                    const isSelected = state.exam.answers[idx] === oIdx;
-                    const div = document.createElement('div');
-                    div.className = `option-item ${isSelected ? 'selected' : ''}`;
-                    div.onclick = () => {
-                        state.exam.answers[idx] = oIdx;
-                        renderExamQuestion();
-                    };
-
-                    const badge = document.createElement('div');
-                    badge.className = 'option-letter';
-                    badge.textContent = letters[oIdx];
-
-                    const span = document.createElement('div');
-                    span.style.fontWeight = isSelected ? '700' : '500';
-                    span.textContent = optText;
-
-                    div.appendChild(badge);
-                    div.appendChild(span);
-                    optContainer.appendChild(div);
-                });
-
-                document.getElementById('btn-prev-q').disabled = idx === 0;
-                document.getElementById('btn-next-q').disabled = idx === total - 1;
-                renderExamNavigator();
-            }
-
-            function renderExamNavigator() {
-                const grid = document.getElementById('exam-nav-grid');
-                const total = state.exam.questions.length;
-                const answeredCount = Object.keys(state.exam.answers).length;
-                document.getElementById('answered-progress').textContent = `Belgilangan: ${answeredCount} / ${total}`;
-
-                grid.innerHTML = '';
-                for (let i = 0; i < total; i++) {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'nav-num';
-                    if (state.exam.answers[i] !== undefined) btn.classList.add('answered');
-                    if (i === state.exam.currentIndex) btn.classList.add('current');
-                    btn.textContent = i + 1;
-                    btn.onclick = () => {
-                        state.exam.currentIndex = i;
-                        renderExamQuestion();
-                    };
-                    grid.appendChild(btn);
-                }
-            }
-
-            window.navigateQuestion = function (delta) {
-                const next = state.exam.currentIndex + delta;
-                if (next >= 0 && next < state.exam.questions.length) {
-                    state.exam.currentIndex = next;
-                    renderExamQuestion();
-                }
-            };
-
-            window.promptFinishExam = function () {
-                const total = state.exam.questions.length;
-                const answered = Object.keys(state.exam.answers).length;
-                const unanswered = total - answered;
-                const msg = unanswered > 0
-                    ? `Siz ${total} ta savoldan ${answered} tasiga javob belgiladingiz (${unanswered} ta savol belgilanmagan). Testni yakunlashni tasdiqlaysizmi?`
-                    : `Barcha ${total} ta savolga javob belgilandi. Testni yakunlab natijani ko'rishni tasdiqlaysizmi?`;
-
-                openModal('Testni yakunlash', `<p>${escapeHtml(msg)}</p>`, 'Ha, yakunlash', finishExam);
-            };
-
-            function finishExam() {
-                if (state.exam.timerId) {
-                    clearInterval(state.exam.timerId);
-                    state.exam.timerId = null;
-                }
-
-                const qs = state.exam.questions;
-                const ans = state.exam.answers;
-                let maxPoints = 0;
-                let earnedPoints = 0;
-                let correctCount = 0;
-
-                qs.forEach((q, idx) => {
-                    const pts = Number(q.points) || 2;
-                    maxPoints += pts;
-                    if (ans[idx] === q.correct) {
-                        earnedPoints += pts;
-                        correctCount++;
-                    }
-                });
-
-                const percentage = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
-                const grade10 = calculateGrade10(percentage);
-
-                let levelText = "Qoniqarsiz (2)";
-                let levelClass = "badge badge-red";
-                if (percentage >= 86) {
-                    levelText = "A'lo daraja (5)";
-                    levelClass = "badge badge-green";
-                } else if (percentage >= 71) {
-                    levelText = "Yaxshi daraja (4)";
-                    levelClass = "badge badge-blue";
-                } else if (percentage >= 56) {
-                    levelText = "Qoniqarli daraja (3)";
-                    levelClass = "badge badge-amber";
-                }
-
-                const st = state.exam.student;
-                const subj = state.exam.subject;
-                const quarter = state.exam.quarter;
-                const now = new Date();
-                const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-                const record = {
-                    id: 'res_' + Date.now(),
-                    studentId: st.id,
-                    studentName: st.name,
-                    grade: st.grade,
-                    letter: st.letter,
-                    subject: subj,
-                    quarter: quarter,
-                    correctCount,
-                    totalQuestions: qs.length,
-                    earnedPoints,
-                    maxPoints,
-                    percentage,
-                    grade10,
-                    date: dateStr
-                };
-
-                // Shu o'quvchi va fan uchun oldingi natija bo'lsa yangilaydi
-                const filteredResults = loadResults().filter(r =>
-                    !(r.studentId === st.id && r.subject === subj && r.quarter === quarter)
-                );
-                filteredResults.unshift(record);
-                saveResults(filteredResults);
-
-                // Natija oynasini to'ldirish
-                const badgeEl = document.getElementById('res-level-badge');
-                badgeEl.className = levelClass;
-                badgeEl.textContent = levelText;
-                document.getElementById('res-student-meta').textContent = `${st.name} (${st.id}) • ${st.grade}-"${st.letter}" sinf • ${subj} (${quarter})`;
-                document.getElementById('res-points').textContent = `${earnedPoints} / ${maxPoints}`;
-                document.getElementById('res-percent').textContent = `${percentage}%`;
-                document.getElementById('res-grade10').textContent = `${grade10} / 10`;
-                document.getElementById('res-correct').textContent = `${correctCount} / ${qs.length}`;
-
-                const reviewList = document.getElementById('res-review-list');
-                reviewList.innerHTML = '';
-                const letters = ['A', 'B', 'C', 'D'];
-
-                qs.forEach((q, idx) => {
-                    const userPick = ans[idx];
-                    const isRight = userPick === q.correct;
-                    const card = document.createElement('div');
-                    card.style.padding = '14px';
-                    card.style.borderRadius = '12px';
-                    card.style.border = isRight ? '1.5px solid #a7f3d0' : '1.5px solid #fecaca';
-                    card.style.background = isRight ? '#ecfdf5' : '#fef2f2';
-
-                    const uText = userPick !== undefined ? `${letters[userPick]}) ${q.options[userPick]}` : 'Belgilanmagan';
-                    const cText = `${letters[q.correct]}) ${q.options[q.correct]}`;
-
-                    card.innerHTML = `
-                        <div style="font-weight: 800; font-size: 0.92rem; margin-bottom: 6px; white-space: pre-line;">
-                            ${idx + 1}. ${escapeHtml(q.text)}
-                        </div>
-                        <div style="font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 16px;">
-                            <span><strong>Sizning javobingiz:</strong> ${escapeHtml(uText)}</span>
-                            <span style="color: #065f46;"><strong>To'g'ri javob:</strong> ${escapeHtml(cText)}</span>
-                        </div>
-                    `;
-                    reviewList.appendChild(card);
-                });
-
-                window.switchMainView('result');
-                showToast("Natijangiz sinf katagiga saqlandi!", "success");
-            }
-
-            // ==================== ADMIN PANEL KIRISH VA TABLAR ====================
-            window.handleAdminLogin = function (e) {
-                e.preventDefault();
-                const pass = document.getElementById('admin-pass-input').value.trim();
-                if (pass === 'admin2026') {
-                    state.isAdminAuthenticated = true;
-                    document.getElementById('admin-pass-input').value = '';
-                    window.switchMainView('admin-panel');
-                    showToast("O'qituvchi paneliga xush kelibsiz!", "success");
-                } else {
-                    showToast("Parol noto'g'ri! Standart parol: admin2026", "error");
-                }
-            };
-
-            window.switchAdminTab = function (tabName) {
-                const tabs = ['class-results', 'students', 'upload', 'bank'];
-                tabs.forEach(t => {
-                    document.getElementById(`admin-tab-${t}`).classList.add('hidden');
-                    document.getElementById(`tab-btn-${t}`).classList.remove('active');
-                });
-                document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
-                document.getElementById(`tab-btn-${tabName}`).classList.add('active');
-
-                if (tabName === 'class-results') renderClassResultsMatrix();
-                if (tabName === 'students') renderStudentsRosterTable();
-                if (tabName === 'bank') renderQuestionBank();
-            };
-
-            function updateAdminPills() {
-                document.getElementById('students-count-pill').textContent = loadStudents().length;
-                document.getElementById('bank-count-pill').textContent = loadQuestions().length;
-            }
-
-            window.toggleAllowRetake = function (checked) {
-                const s = loadSettings();
-                s.allowRetake = checked;
-                saveSettings(s);
-                showToast(checked ? "Qayta topshirishga ruxsat yoqildi." : "Qayta topshirish cheklandi (1 marta).", "info");
-            };
-
-            // ==================== 1. SINF KESIMIDA NATIJALAR (ALOHIDA KATAKLARDA) ====================
-            window.setClassResultsViewMode = function (mode) {
-                state.classResultsViewMode = mode;
-                const btnTable = document.getElementById('btn-view-table');
-                const btnCards = document.getElementById('btn-view-cards');
-                const tableWrap = document.getElementById('cr-table-container');
-                const cardsWrap = document.getElementById('cr-cards-container');
-
-                if (mode === 'table') {
-                    btnTable.className = 'btn btn-primary btn-sm';
-                    btnCards.className = 'btn btn-outline btn-sm';
-                    tableWrap.classList.remove('hidden');
-                    cardsWrap.classList.add('hidden');
-                } else {
-                    btnCards.className = 'btn btn-primary btn-sm';
-                    btnTable.className = 'btn btn-outline btn-sm';
-                    cardsWrap.classList.remove('hidden');
-                    tableWrap.classList.add('hidden');
-                }
-            };
-
-            function getFilteredClassMatrixData() {
-                const grade = document.getElementById('cr-grade').value;
-                const letter = document.getElementById('cr-letter').value;
-                const quarter = document.getElementById('cr-quarter').value;
-                const query = document.getElementById('cr-search').value.trim().toLowerCase();
-
-                const students = loadStudents()
-                    .filter(s => s.grade === grade && s.letter === letter)
-                    .sort((a, b) => a.name.localeCompare(b.name));
-
-                const results = loadResults().filter(r =>
-                    r.grade === grade && r.letter === letter && r.quarter === quarter
-                );
-
-                const rows = students.map(st => {
-                    const infRes = results.find(r => r.studentId === st.id && r.subject === 'Informatika') || null;
-                    const aiRes = results.find(r => r.studentId === st.id && r.subject === "Sun'iy intellekt") || null;
-
-                    let avg10 = null;
-                    if (infRes && aiRes) {
-                        avg10 = Math.round(((infRes.grade10 + aiRes.grade10) / 2) * 10) / 10;
-                    } else if (infRes) {
-                        avg10 = infRes.grade10;
-                    } else if (aiRes) {
-                        avg10 = aiRes.grade10;
-                    }
-
-                    return { student: st, infRes, aiRes, avg10 };
-                });
-
-                const filteredRows = query
-                    ? rows.filter(r => r.student.name.toLowerCase().includes(query) || r.student.id.toLowerCase().includes(query))
-                    : rows;
-
-                return { grade, letter, quarter, allRows: rows, filteredRows };
-            }
-
-            function renderScoreCellHtml(res) {
-                if (!res) {
-                    return `
-                        <div class="score-cell pending">
-                            <div style="font-weight: 700; font-size: 0.8rem;">Topshirmagan</div>
-                            <div style="font-size: 0.72rem; opacity: 0.8;">Natija kutilmoqda</div>
-                        </div>
-                    `;
-                }
-                const tier = getScoreTierClass(res.percentage);
-                return `
-                    <div class="score-cell ${tier}">
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
-                            <strong style="font-size: 0.92rem;">${res.grade10} / 10 ball</strong>
-                            <span style="font-weight: 800; font-size: 0.82rem;">${res.percentage}%</span>
-                        </div>
-                        <div style="font-size: 0.76rem; margin-top: 3px; display: flex; justify-content: space-between;">
-                            <span>To'g'ri: <strong>${res.correctCount}/${res.totalQuestions}</strong></span>
-                            <span>${res.earnedPoints}/${res.maxPoints} b</span>
-                        </div>
-                    </div>
+        });
+    }
+
+    document.getElementById("startTestBtn").addEventListener("click", () => {
+        const testId = document.getElementById("studentTestSelect").value;
+        if (!testId) return alert("Iltimos, testni tanlang!");
+
+        const alreadyDone = Object.values(allResults).some(
+            r => r.uid === auth.currentUser.uid && r.testId === testId
+        );
+        if (alreadyDone) {
+            return alert("Siz ushbu testni avval topshirgansiz! Qayta topshirish mumkin emas.");
+        }
+
+        currentTest = { id: testId, ...allTests[testId] };
+        hideAllViews();
+        document.getElementById("quizView").classList.remove("hidden");
+        document.getElementById("quizTitle").textContent = currentTest.title;
+        document.getElementById("quizStudentInfo").textContent = `${currentUserProfile.grade}-sinf | ${currentUserProfile.name}`;
+
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+        currentTest.questions.forEach((q, idx) => {
+            const qDiv = document.createElement("div");
+            qDiv.className = "question-card";
+            let optionsHtml = "";
+            q.options.forEach((optText, oIdx) => {
+                optionsHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="q_${idx}" value="${oIdx}">
+                        <span>${optText}</span>
+                    </label>
                 `;
-            }
-
-            window.renderClassResultsMatrix = function () {
-                const { grade, letter, quarter, allRows, filteredRows } = getFilteredClassMatrixData();
-
-                // Statistika hisoblash
-                document.getElementById('cr-stat-total').textContent = `${allRows.length} nafar`;
-
-                const infDone = allRows.filter(r => r.infRes);
-                const aiDone = allRows.filter(r => r.aiRes);
-                const infAvgPct = infDone.length ? Math.round(infDone.reduce((s, r) => s + r.infRes.percentage, 0) / infDone.length) : 0;
-                const aiAvgPct = aiDone.length ? Math.round(aiDone.reduce((s, r) => s + r.aiRes.percentage, 0) / aiDone.length) : 0;
-
-                document.getElementById('cr-stat-inf').textContent = `${infDone.length}/${allRows.length} • ${infAvgPct}%`;
-                document.getElementById('cr-stat-ai').textContent = `${aiDone.length}/${allRows.length} • ${aiAvgPct}%`;
-
-                const withAvg = allRows.filter(r => r.avg10 !== null);
-                const classAvg10 = withAvg.length
-                    ? (withAvg.reduce((s, r) => s + r.avg10, 0) / withAvg.length).toFixed(1)
-                    : '0.0';
-                document.getElementById('cr-stat-avg10').textContent = `${classAvg10} / 10`;
-
-                // 1) Jadval kataklari (Table)
-                const tbody = document.getElementById('cr-matrix-tbody');
-                tbody.innerHTML = '';
-
-                if (filteredRows.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">
-                        ${grade}-"${letter}" sinfda ro'yxatga olingan o'quvchilar topilmadi. "O'quvchilar ro'yxati" bo'limidan o'quvchilarni qo'shing.
-                    </td></tr>`;
-                } else {
-                    filteredRows.forEach((row, idx) => {
-                        const st = row.student;
-                        const tr = document.createElement('tr');
-                        const avgHtml = row.avg10 !== null
-                            ? `<span class="badge badge-blue" style="font-size: 0.85rem; padding: 5px 12px;">${row.avg10} ball</span>`
-                            : `<span class="badge badge-gray">—</span>`;
-
-                        const hasAnyResult = Boolean(row.infRes || row.aiRes);
-
-                        tr.innerHTML = `
-                            <td class="cell-base" style="text-align: center; font-weight: 700;">${idx + 1}</td>
-                            <td class="cell-base">
-                                <div style="font-weight: 800; color: var(--text-main);">${escapeHtml(st.name)}</div>
-                                <div style="font-size: 0.75rem; color: var(--text-muted);">ID: ${escapeHtml(st.id)} • ${grade}-"${letter}"</div>
-                            </td>
-                            <td>${renderScoreCellHtml(row.infRes)}</td>
-                            <td>${renderScoreCellHtml(row.aiRes)}</td>
-                            <td class="cell-base" style="text-align: center;">${avgHtml}</td>
-                            <td class="cell-base" style="text-align: center;">
-                                <div style="display: flex; justify-content: center; gap: 6px;">
-                                    <button type="button" class="btn btn-outline btn-sm" onclick="viewStudentCellDetail('${st.id}', '${quarter}')" ${!hasAnyResult ? 'disabled' : ''}>Batafsil</button>
-                                    <button type="button" class="btn btn-danger btn-sm" onclick="promptResetStudentQuarterResults('${st.id}', '${quarter}')" ${!hasAnyResult ? 'disabled' : ''} title="Qayta topshirish uchun natijani o'chirish">Tozalash</button>
-                                </div>
-                            </td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                }
-
-                // 2) Alohida karta kataklari (Card Grid)
-                const cardsWrap = document.getElementById('cr-cards-container');
-                cardsWrap.innerHTML = '';
-
-                if (filteredRows.length === 0) {
-                    cardsWrap.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:30px; color:var(--text-muted);">O'quvchilar topilmadi.</div>`;
-                } else {
-                    filteredRows.forEach((row, idx) => {
-                        const st = row.student;
-                        const hasAnyResult = Boolean(row.infRes || row.aiRes);
-                        const card = document.createElement('div');
-                        card.className = 'student-cell-card';
-
-                        const infCell = row.infRes
-                            ? `<div class="subject-mini-cell score-cell ${getScoreTierClass(row.infRes.percentage)}" style="min-width:0;">
-                                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; margin-bottom:4px;">1. Informatika</div>
-                                <div style="font-size:1.05rem; font-weight:800;">${row.infRes.grade10} / 10 ball</div>
-                                <div style="font-size:0.76rem;">${row.infRes.percentage}% (${row.infRes.correctCount}/${row.infRes.totalQuestions})</div>
-                               </div>`
-                            : `<div class="subject-mini-cell score-cell pending" style="min-width:0;">
-                                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; margin-bottom:4px;">1. Informatika</div>
-                                <div style="font-size:0.82rem; font-weight:700;">Topshirmagan</div>
-                               </div>`;
-
-                        const aiCell = row.aiRes
-                            ? `<div class="subject-mini-cell score-cell ${getScoreTierClass(row.aiRes.percentage)}" style="min-width:0;">
-                                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; margin-bottom:4px;">2. Sun'iy intellekt</div>
-                                <div style="font-size:1.05rem; font-weight:800;">${row.aiRes.grade10} / 10 ball</div>
-                                <div style="font-size:0.76rem;">${row.aiRes.percentage}% (${row.aiRes.correctCount}/${row.aiRes.totalQuestions})</div>
-                               </div>`
-                            : `<div class="subject-mini-cell score-cell pending" style="min-width:0;">
-                                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; margin-bottom:4px;">2. Sun'iy intellekt</div>
-                                <div style="font-size:0.82rem; font-weight:700;">Topshirmagan</div>
-                               </div>`;
-
-                        card.innerHTML = `
-                            <div class="student-cell-header">
-                                <div>
-                                    <div style="font-weight: 800; font-size: 0.92rem;">${idx + 1}. ${escapeHtml(st.name)}</div>
-                                    <div style="font-size: 0.74rem; color: var(--text-muted);">${st.grade}-"${st.letter}" • ID: ${st.id}</div>
-                                </div>
-                                <span class="badge badge-blue">${row.avg10 !== null ? row.avg10 + ' ball' : '—'}</span>
-                            </div>
-                            <div class="student-cell-body">
-                                ${infCell}
-                                ${aiCell}
-                            </div>
-                            <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid var(--border-soft); display: flex; justify-content: flex-end; gap: 8px;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="viewStudentCellDetail('${st.id}', '${quarter}')" ${!hasAnyResult ? 'disabled' : ''}>Batafsil</button>
-                                <button type="button" class="btn btn-danger btn-sm" onclick="promptResetStudentQuarterResults('${st.id}', '${quarter}')" ${!hasAnyResult ? 'disabled' : ''}>Tozalash</button>
-                            </div>
-                        `;
-                        cardsWrap.appendChild(card);
-                    });
-                }
-            };
-
-            window.viewStudentCellDetail = function (studentId, quarter) {
-                const st = loadStudents().find(s => s.id === studentId);
-                if (!st) return;
-                const infRes = loadResults().find(r => r.studentId === studentId && r.subject === 'Informatika' && r.quarter === quarter);
-                const aiRes = loadResults().find(r => r.studentId === studentId && r.subject === "Sun'iy intellekt" && r.quarter === quarter);
-
-                const formatBlock = (title, res) => {
-                    if (!res) return `<div style="padding:10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; margin-bottom:10px;"><strong>${title}:</strong> Hali topshirmagan</div>`;
-                    return `<div style="padding:10px; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; margin-bottom:10px; color:#065f46;">
-                        <div style="font-weight:800;">${title}</div>
-                        <div>To'g'ri javoblar: <strong>${res.correctCount} / ${res.totalQuestions}</strong></div>
-                        <div>Ball va foiz: <strong>${res.earnedPoints} / ${res.maxPoints} ball (${res.percentage}%)</strong></div>
-                        <div>10 ballik baho: <strong>${res.grade10} / 10</strong> • Sana: ${res.date}</div>
-                    </div>`;
-                };
-
-                const html = `
-                    <div style="margin-bottom:12px;">
-                        <strong>${escapeHtml(st.name)}</strong> (${st.grade}-"${st.letter}" sinf • ${quarter} • ID: ${st.id})
-                    </div>
-                    ${formatBlock('1-fan: Informatika', infRes)}
-                    ${formatBlock("2-fan: Sun'iy intellekt", aiRes)}
-                `;
-                openModal("O'quvchi CHSB natijalari", html, "Yopish", null);
-            };
-
-            window.promptResetStudentQuarterResults = function (studentId, quarter) {
-                const st = loadStudents().find(s => s.id === studentId);
-                if (!st) return;
-                openModal(
-                    "Natijani tozalash",
-                    `<p><strong>${escapeHtml(st.name)}</strong>ning <strong>${quarter}</strong> bo'yicha saqlangan natijalarini o'chirib, qayta topshirishga ruxsat berasizmi?</p>`,
-                    "Ha, o'chirish",
-                    () => {
-                        const updated = loadResults().filter(r => !(r.studentId === studentId && r.quarter === quarter));
-                        saveResults(updated);
-                        renderClassResultsMatrix();
-                        showToast("O'quvchi natijasi tozalandi.", "info");
-                    }
-                );
-            };
-
-            window.exportClassMatrixCSV = function () {
-                const { grade, letter, quarter, allRows } = getFilteredClassMatrixData();
-                if (allRows.length === 0) {
-                    showToast("Eksport qilish uchun sinfda o'quvchilar yo'q!", "warning");
-                    return;
-                }
-
-                const headers = [
-                    "№",
-                    "O'quvchi ID",
-                    "O'quvchi F.I.Sh.",
-                    "Sinf",
-                    "Chorak",
-                    "Informatika (To'g'ri/Jami)",
-                    "Informatika (Foiz %)",
-                    "Informatika (10 ballik)",
-                    "Sun'iy intellekt (To'g'ri/Jami)",
-                    "Sun'iy intellekt (Foiz %)",
-                    "Sun'iy intellekt (10 ballik)",
-                    "O'rtacha baho (10 ballik)"
-                ];
-
-                const csvRows = allRows.map((row, idx) => {
-                    const st = row.student;
-                    const inf = row.infRes;
-                    const ai = row.aiRes;
-                    return [
-                        idx + 1,
-                        `"${st.id}"`,
-                        `"${st.name.replace(/"/g, '""')}"`,
-                        `"${st.grade}-${st.letter}"`,
-                        `"${quarter}"`,
-                        inf ? `"${inf.correctCount}/${inf.totalQuestions}"` : `"Topshirmagan"`,
-                        inf ? `${inf.percentage}%` : `"-"`,
-                        inf ? inf.grade10 : `"-"`,
-                        ai ? `"${ai.correctCount}/${ai.totalQuestions}"` : `"Topshirmagan"`,
-                        ai ? `${ai.percentage}%` : `"-"`,
-                        ai ? ai.grade10 : `"-"`,
-                        row.avg10 !== null ? row.avg10 : `"-"`
-                    ];
-                });
-
-                const csvContent = "\uFEFF" + [headers.join(","), ...csvRows.map(r => r.join(","))].join("\n");
-                triggerDownload(
-                    new Blob([csvContent], { type: 'text/csv;charset=utf-8;' }),
-                    `CHSB_${grade}-${letter}_${quarter}_Natijalar.csv`
-                );
-                showToast(`${grade}-"${letter}" sinf natijalari Excel (CSV) faylga yuklandi!`, "success");
-            };
-
-            // ==================== 2. O'QUVCHILARNI RO'YXATGA OLISH ====================
-            window.handleAddSingleStudent = function (e) {
-                e.preventDefault();
-                const grade = document.getElementById('reg-single-grade').value;
-                const letter = document.getElementById('reg-single-letter').value;
-                const rawName = document.getElementById('reg-single-name').value.trim();
-
-                if (!rawName) return;
-
-                const list = loadStudents();
-                if (list.some(s => s.grade === grade && s.letter === letter && s.name.toLowerCase() === rawName.toLowerCase())) {
-                    showToast("Bu o'quvchi ushbu sinfda allaqachon ro'yxatga olingan!", "warning");
-                    return;
-                }
-
-                const newSt = {
-                    id: generateStudentId(grade, letter, list),
-                    grade,
-                    letter,
-                    name: rawName
-                };
-
-                list.push(newSt);
-                saveStudents(list);
-                document.getElementById('reg-single-name').value = '';
-                document.getElementById('roster-filter-grade').value = grade;
-                document.getElementById('roster-filter-letter').value = letter;
-                renderStudentsRosterTable();
-                showToast(`${rawName} (${grade}-"${letter}") ro'yxatga qo'shildi!`, "success");
-            };
-
-            window.handleAddBulkStudents = function (e) {
-                e.preventDefault();
-                const grade = document.getElementById('reg-bulk-grade').value;
-                const letter = document.getElementById('reg-bulk-letter').value;
-                const text = document.getElementById('reg-bulk-names').value;
-
-                const addedCount = bulkImportStudentNames(text, grade, letter);
-                if (addedCount > 0) {
-                    document.getElementById('reg-bulk-names').value = '';
-                    document.getElementById('roster-filter-grade').value = grade;
-                    document.getElementById('roster-filter-letter').value = letter;
-                    renderStudentsRosterTable();
-                    showToast(`${addedCount} nafar o'quvchi ${grade}-"${letter}" sinfga ro'yxatga olindi!`, "success");
-                } else {
-                    showToast("Yangi o'quvchi ismlari topilmadi yoki barchasi ro'yxatda bor.", "warning");
-                }
-            };
-
-            window.handleRosterFileUpload = async function (e) {
-                const file = e.target.files && e.target.files[0];
-                e.target.value = '';
-                if (!file) return;
-
-                const grade = document.getElementById('reg-bulk-grade').value;
-                const letter = document.getElementById('reg-bulk-letter').value;
-
-                try {
-                    const txt = await file.text();
-                    const addedCount = bulkImportStudentNames(txt, grade, letter);
-                    document.getElementById('roster-filter-grade').value = grade;
-                    document.getElementById('roster-filter-letter').value = letter;
-                    renderStudentsRosterTable();
-                    showToast(`Fayldan ${addedCount} nafar o'quvchi ${grade}-"${letter}" sinfga qo'shildi!`, "success");
-                } catch (err) {
-                    showToast("Faylni o'qishda xatolik: " + err.message, "error");
-                }
-            };
-
-            function bulkImportStudentNames(rawText, grade, letter) {
-                const lines = rawText.split(/\r?\n/);
-                const list = loadStudents();
-                let added = 0;
-
-                lines.forEach(line => {
-                    // CSV bo'lsa birinchi yoki ikkinchi ustunni, raqamlangan bo'lsa raqamini tozalash
-                    let clean = line.split(/[;,]/)[0].trim();
-                    clean = clean.replace(/^\d+[\.\)\-]\s*/, '').replace(/^["']|["']$/g, '').trim();
-
-                    if (clean.length < 3) return;
-                    if (/^(f\.i\.sh|ism|o'quvchi|№|#)/i.test(clean)) return;
-
-                    const exists = list.some(s =>
-                        s.grade === grade && s.letter === letter && s.name.toLowerCase() === clean.toLowerCase()
-                    );
-                    if (!exists) {
-                        list.push({
-                            id: generateStudentId(grade, letter, list),
-                            grade,
-                            letter,
-                            name: clean
-                        });
-                        added++;
-                    }
-                });
-
-                if (added > 0) saveStudents(list);
-                return added;
-            }
-
-            window.renderStudentsRosterTable = function () {
-                const fGrade = document.getElementById('roster-filter-grade').value;
-                const fLetter = document.getElementById('roster-filter-letter').value;
-                const query = document.getElementById('roster-filter-search').value.trim().toLowerCase();
-
-                const filtered = loadStudents()
-                    .filter(s =>
-                        (fGrade === 'ALL' || s.grade === fGrade) &&
-                        (fLetter === 'ALL' || s.letter === fLetter) &&
-                        (!query || s.name.toLowerCase().includes(query) || s.id.toLowerCase().includes(query))
-                    )
-                    .sort((a, b) => a.grade.localeCompare(b.grade) || a.letter.localeCompare(b.letter) || a.name.localeCompare(b.name));
-
-                const tbody = document.getElementById('roster-tbody');
-                tbody.innerHTML = '';
-
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:26px; color:var(--text-muted);">Tanlangan filtr bo'yicha ro'yxatga olingan o'quvchilar topilmadi.</td></tr>`;
-                    return;
-                }
-
-                filtered.forEach((st, idx) => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td class="cell-base" style="text-align:center; font-weight:700;">${idx + 1}</td>
-                        <td class="cell-base"><span class="badge badge-gray">${escapeHtml(st.id)}</span></td>
-                        <td class="cell-base"><strong>${st.grade}-"${st.letter}"</strong></td>
-                        <td class="cell-base" style="font-weight:700;">${escapeHtml(st.name)}</td>
-                        <td class="cell-base" style="text-align:center;">
-                            <div style="display:flex; justify-content:center; gap:6px;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="promptEditStudent('${st.id}')">Tahrirlash</button>
-                                <button type="button" class="btn btn-danger btn-sm" onclick="promptDeleteStudent('${st.id}')">O'chirish</button>
-                            </div>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            };
-
-            window.promptEditStudent = function (id) {
-                const list = loadStudents();
-                const st = list.find(s => s.id === id);
-                if (!st) return;
-
-                const formHtml = `
-                    <div class="form-group">
-                        <label>O'quvchi F.I.Sh.</label>
-                        <input type="text" id="modal-edit-st-name" value="${escapeHtml(st.name)}">
-                    </div>
-                    <div class="form-grid" style="grid-template-columns:1fr 1fr; margin-bottom:0;">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Sinf</label>
-                            <select id="modal-edit-st-grade">
-                                ${['5','6','7','8','9','10','11'].map(g => `<option value="${g}" ${st.grade === g ? 'selected' : ''}>${g}-sinf</option>`).join('')}
-                            </select>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label>Harf</label>
-                            <select id="modal-edit-st-letter">
-                                ${['A','B','D'].map(l => `<option value="${l}" ${st.letter === l ? 'selected' : ''}>"${l}" sinf</option>`).join('')}
-                            </select>
-                        </div>
-                    </div>
-                `;
-
-                openModal("O'quvchi ma'lumotlarini tahrirlash", formHtml, "Saqlash", () => {
-                    const newName = document.getElementById('modal-edit-st-name').value.trim();
-                    const newGrade = document.getElementById('modal-edit-st-grade').value;
-                    const newLetter = document.getElementById('modal-edit-st-letter').value;
-                    if (!newName) return;
-
-                    st.name = newName;
-                    st.grade = newGrade;
-                    st.letter = newLetter;
-                    saveStudents(list);
-                    renderStudentsRosterTable();
-                    renderClassResultsMatrix();
-                    showToast("O'quvchi ma'lumotlari yangilandi!", "success");
-                });
-            };
-
-            window.promptDeleteStudent = function (id) {
-                const st = loadStudents().find(s => s.id === id);
-                if (!st) return;
-                openModal(
-                    "O'quvchini o'chirish",
-                    `<p><strong>${escapeHtml(st.name)}</strong>ni o'quvchilar ro'yxatidan o'chirishni tasdiqlaysizmi?</p>`,
-                    "Ha, o'chirish",
-                    () => {
-                        saveStudents(loadStudents().filter(s => s.id !== id));
-                        renderStudentsRosterTable();
-                        renderClassResultsMatrix();
-                        showToast("O'quvchi ro'yxatdan o'chirildi.", "info");
-                    }
-                );
-            };
-
-            window.promptClearAllStudents = function () {
-                openModal(
-                    "Barcha o'quvchilar ro'yxatini tozalash",
-                    "<p>Ro'yxatdagi barcha o'quvchilar o'chiriladi. Shundan so'ng o'z sinflaringiz o'quvchilarini kiritishingiz mumkin. Davom etasizmi?</p>",
-                    "Ha, tozalash",
-                    () => {
-                        saveStudents([]);
-                        renderStudentsRosterTable();
-                        renderClassResultsMatrix();
-                        showToast("O'quvchilar ro'yxati tozalandi.", "info");
-                    }
-                );
-            };
-
-            // ==================== 3. FAYLDAN AVTOMATIK CHSB TESTI YARATISH (SOF JS DOCX/TXT/CSV) ====================
-            async function extractParagraphsFromDocx(arrayBuffer) {
-                const bytes = new Uint8Array(arrayBuffer);
-                const view = new DataView(arrayBuffer);
-
-                let eocdOffset = -1;
-                for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
-                    if (view.getUint32(i, true) === 0x06054b50) {
-                        eocdOffset = i;
-                        break;
-                    }
-                }
-                if (eocdOffset === -1) throw new Error("Yaroqsiz .docx fayl.");
-
-                const totalEntries = view.getUint16(eocdOffset + 10, true);
-                let cdOffset = view.getUint32(eocdOffset + 16, true);
-                const decoder = new TextDecoder('utf-8');
-
-                for (let i = 0; i < totalEntries; i++) {
-                    if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
-                    const compression = view.getUint16(cdOffset + 10, true);
-                    const compressedSize = view.getUint32(cdOffset + 20, true);
-                    const fileNameLen = view.getUint16(cdOffset + 28, true);
-                    const extraLen = view.getUint16(cdOffset + 30, true);
-                    const commentLen = view.getUint16(cdOffset + 32, true);
-                    const localHeaderOffset = view.getUint32(cdOffset + 42, true);
-
-                    const fileName = decoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + fileNameLen));
-
-                    if (fileName === 'word/document.xml') {
-                        const localNameLen = view.getUint16(localHeaderOffset + 26, true);
-                        const localExtraLen = view.getUint16(localHeaderOffset + 28, true);
-                        const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
-                        const compData = bytes.subarray(dataStart, dataStart + compressedSize);
-
-                        let xmlText = '';
-                        if (compression === 0) {
-                            xmlText = decoder.decode(compData);
-                        } else if (compression === 8) {
-                            const ds = new DecompressionStream('deflate-raw');
-                            const writer = ds.writable.getWriter();
-                            writer.write(compData);
-                            writer.close();
-                            const decompressedBuf = await new Response(ds.readable).arrayBuffer();
-                            xmlText = decoder.decode(decompressedBuf);
-                        } else {
-                            throw new Error("Qo'llab-quvvatlanmagan siqish usuli: " + compression);
-                        }
-
-                        return parseWordXmlToLines(xmlText);
-                    }
-
-                    cdOffset += 46 + fileNameLen + extraLen + commentLen;
-                }
-                throw new Error("Word hujjati ichida matn topilmadi.");
-            }
-
-            function parseWordXmlToLines(xmlString) {
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(xmlString, 'application/xml');
-                const paragraphs = xmlDoc.getElementsByTagName('w:p');
-                const lines = [];
-
-                for (let i = 0; i < paragraphs.length; i++) {
-                    const p = paragraphs[i];
-                    const runs = p.getElementsByTagName('w:r');
-                    let fullText = '';
-                    let boldChars = 0;
-
-                    for (let r = 0; r < runs.length; r++) {
-                        const run = runs[r];
-                        const tNodes = run.getElementsByTagName('w:t');
-                        let runText = '';
-                        for (let t = 0; t < tNodes.length; t++) {
-                            runText += tNodes[t].textContent || '';
-                        }
-                        if (!runText) continue;
-
-                        const rPr = run.getElementsByTagName('w:rPr')[0];
-                        let isBold = false;
-                        if (rPr) {
-                            const bNodes = rPr.getElementsByTagName('w:b');
-                            if (bNodes.length > 0) {
-                                const val = bNodes[0].getAttribute('w:val');
-                                if (val !== 'false' && val !== '0') isBold = true;
-                            }
-                        }
-
-                        fullText += runText;
-                        if (isBold) boldChars += runText.trim().length;
-                    }
-
-                    const clean = fullText.replace(/\u00A0/g, ' ').trim();
-                    if (clean) {
-                        const isLineBold = boldChars >= Math.max(3, Math.floor(clean.length * 0.55));
-                        lines.push({ text: clean, isBold: isLineBold });
-                    }
-                }
-                return lines;
-            }
-
-            function parseLinesToQuestions(lines, meta) {
-                const questions = [];
-                let current = null;
-                const map = { A: 0, B: 1, C: 2, D: 3 };
-
-                function commitCurrent() {
-                    if (current && current.text && current.options.length >= 2) {
-                        while (current.options.length < 4) {
-                            current.options.push('Variant kiritilmagan');
-                        }
-                        questions.push({
-                            id: 'imp_' + Date.now() + '_' + questions.length,
-                            subject: meta.subject,
-                            grade: meta.grade,
-                            quarter: meta.quarter,
-                            points: meta.points,
-                            text: current.text,
-                            options: current.options.slice(0, 4),
-                            correct: current.correct !== null ? current.correct : 0
-                        });
-                    }
-                }
-
-                lines.forEach(item => {
-                    const line = item.text;
-
-                    const ansMatch = line.match(/^(?:to['’`]?g['’`]?ri\s+)?javob\s*[:\-]\s*\*?([A-Da-d])/i);
-                    if (ansMatch && current) {
-                        const idx = map[ansMatch[1].toUpperCase()];
-                        if (idx !== undefined) current.correct = idx;
-                        return;
-                    }
-
-                    const optMatch = line.match(/^(\*?)\s*([A-Da-d])[\)\.]\s*(.+)$/);
-                    if (optMatch && current) {
-                        const starStart = optMatch[1] === '*';
-                        const letter = optMatch[2].toUpperCase();
-                        let body = optMatch[3].trim();
-                        const starEnd = body.endsWith('*');
-                        if (starEnd) body = body.slice(0, -1).trim();
-
-                        const idx = map[letter];
-                        if (idx !== undefined) {
-                            current.options[idx] = body;
-                            if (starStart || starEnd || item.isBold) {
-                                current.correct = idx;
-                            }
-                        }
-                        return;
-                    }
-
-                    const qMatch = line.match(/^(\d+)[\.\)]\s*(.+)$/);
-                    if (qMatch) {
-                        commitCurrent();
-                        current = {
-                            text: qMatch[2].trim(),
-                            options: [],
-                            correct: null
-                        };
-                        return;
-                    }
-
-                    if (current && current.options.length === 0) {
-                        current.text += '\n' + line;
-                    }
-                });
-
-                commitCurrent();
-                return questions;
-            }
-
-            const dropZone = document.getElementById('drop-zone');
-            ['dragenter', 'dragover'].forEach(ev => {
-                dropZone.addEventListener(ev, e => {
-                    e.preventDefault();
-                    dropZone.classList.add('dragover');
-                });
             });
-            ['dragleave', 'drop'].forEach(ev => {
-                dropZone.addEventListener(ev, e => {
-                    e.preventDefault();
-                    dropZone.classList.remove('dragover');
+            qDiv.innerHTML = `<p style="font-weight:600; margin-bottom:0.5rem;">${idx + 1}. ${q.question}</p>${optionsHtml}`;
+            container.appendChild(qDiv);
+        });
+
+        startTimer((currentTest.duration || 20) * 60);
+    });
+
+    function startTimer(seconds) {
+        clearInterval(timerInterval);
+        const display = document.getElementById("timerDisplay");
+        timerInterval = setInterval(() => {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (seconds <= 0) {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+            seconds--;
+        }, 1000);
+    }
+
+    document.getElementById("submitQuizBtn").addEventListener("click", () => {
+        if (confirm("Testni yakunlashni tasdiqlaysizmi?")) finishQuiz();
+    });
+
+    function finishQuiz() {
+        clearInterval(timerInterval);
+        let correctCount = 0;
+        const total = currentTest.questions.length;
+
+        currentTest.questions.forEach((q, idx) => {
+            const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+            if (selected && parseInt(selected.value) === q.correct) {
+                correctCount++;
+            }
+        });
+
+        const percent = Math.round((correctCount / total) * 100);
+        push(ref(db, "results"), {
+            uid: auth.currentUser.uid,
+            grade: currentUserProfile.grade,
+            student: currentUserProfile.name,
+            testId: currentTest.id,
+            testTitle: currentTest.title,
+            score: correctCount,
+            total: total,
+            percent: percent,
+            date: new Date().toLocaleString("uz-UZ")
+        });
+
+        hideAllViews();
+        document.getElementById("resultView").classList.remove("hidden");
+        document.getElementById("resultStudent").textContent = `${currentUserProfile.grade}-sinf: ${currentUserProfile.name}`;
+        document.getElementById("resultScore").textContent = `${correctCount} / ${total}`;
+        document.getElementById("resultPercent").textContent = `Natija: ${percent}%`;
+    }
+
+    document.getElementById("backToDashBtn").addEventListener("click", () => {
+        hideAllViews();
+        document.getElementById("studentDashboardView").classList.remove("hidden");
+    });
+
+    // ADMIN: Tablarni almashtirish
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll(".tab-content").forEach(c => c.classList.add("hidden"));
+            btn.classList.add("active");
+            document.getElementById(btn.dataset.tab).classList.remove("hidden");
+        });
+    });
+
+    // ADMIN: O'quvchilar uchun login va parol generatsiya qilish
+    function makeSlug(name) {
+        return name.toLowerCase()
+            .replace(/o['‘’`]/g, "o").replace(/g['‘’`]/g, "g")
+            .replace(/sh/g, "sh").replace(/ch/g, "ch")
+            .replace(/[^a-z0-9\s]/g, "")
+            .trim()
+            .replace(/\s+/g, ".");
+    }
+
+    function generatePassword() {
+        const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+        let pass = "";
+        for (let i = 0; i < 6; i++) {
+            pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return pass;
+    }
+
+    document.getElementById("createStudentsBtn").addEventListener("click", async () => {
+        const grade = document.getElementById("addStudentClass").value;
+        const raw = document.getElementById("addStudentsList").value.trim();
+        if (!raw) return alert("O'quvchilar ro'yxatini kiriting!");
+
+        const names = raw.split("\n").map(n => n.trim()).filter(Boolean);
+        const btn = document.getElementById("createStudentsBtn");
+        const progress = document.getElementById("createProgress");
+        btn.disabled = true;
+
+        let createdCount = 0;
+        for (let i = 0; i < names.length; i++) {
+            const name = names[i];
+            progress.textContent = `Yaratilmoqda: ${i + 1} / ${names.length}...`;
+
+            const slug = makeSlug(name) || `student${Date.now()}`;
+            const randomNum = Math.floor(10 + Math.random() * 89);
+            const shortLogin = `${slug}${randomNum}`;
+            const email = `${shortLogin}@chsb.uz`;
+            const password = generatePassword();
+
+            try {
+                const cred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+                await set(ref(db, `users/${cred.user.uid}`), {
+                    name: name,
+                    grade: grade,
+                    login: shortLogin,
+                    password: password
                 });
-            });
-            dropZone.addEventListener('drop', e => {
-                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                    processQuestionFile(e.dataTransfer.files[0]);
-                }
-            });
+                await signOut(secondaryAuth);
+                createdCount++;
+            } catch (e) {
+                console.error("Xatolik:", name, e);
+            }
+        }
 
-            window.handleFileSelect = function (e) {
-                if (e.target.files && e.target.files.length > 0) {
-                    processQuestionFile(e.target.files[0]);
-                }
-                e.target.value = '';
-            };
+        btn.disabled = false;
+        progress.textContent = "";
+        document.getElementById("addStudentsList").value = "";
+        alert(`${createdCount} ta o'quvchi uchun login va parol yaratildi!`);
+    });
 
-            async function processQuestionFile(file) {
-                const name = file.name.toLowerCase();
-                const meta = {
-                    subject: document.getElementById('up-subject').value,
-                    grade: document.getElementById('up-grade').value,
-                    quarter: document.getElementById('up-quarter').value,
-                    points: Number(document.getElementById('up-points').value) || 2
-                };
+    document.getElementById("filterStudentClass").addEventListener("change", renderStudentsTable);
 
-                try {
-                    let parsed = [];
-                    if (name.endsWith('.docx')) {
-                        const buf = await file.arrayBuffer();
-                        const lines = await extractParagraphsFromDocx(buf);
-                        parsed = parseLinesToQuestions(lines, meta);
-                    } else if (name.endsWith('.txt') || name.endsWith('.csv')) {
-                        const txt = await file.text();
-                        const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(text => ({ text, isBold: false }));
-                        parsed = parseLinesToQuestions(lines, meta);
-                    } else if (name.endsWith('.json')) {
-                        const txt = await file.text();
-                        const arr = JSON.parse(txt);
-                        if (!Array.isArray(arr)) throw new Error("JSON massiv bo'lishi kerak.");
-                        parsed = arr.map((item, idx) => ({
-                            id: 'json_' + Date.now() + '_' + idx,
-                            subject: meta.subject,
-                            grade: meta.grade,
-                            quarter: meta.quarter,
-                            points: Number(item.points) || meta.points,
-                            text: item.text || `Savol #${idx + 1}`,
-                            options: Array.isArray(item.options) && item.options.length >= 4 ? item.options.slice(0, 4) : ['A', 'B', 'C', 'D'],
-                            correct: typeof item.correct === 'number' ? item.correct : 0
-                        }));
+    function renderStudentsTable() {
+        const tbody = document.getElementById("studentsTableBody");
+        const filterCls = document.getElementById("filterStudentClass").value;
+        tbody.innerHTML = "";
+
+        Object.entries(allUsers).forEach(([uid, u]) => {
+            if (filterCls !== "all" && u.grade !== filterCls) return;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${u.grade}-sinf</td>
+                <td><b>${u.name}</b></td>
+                <td><span class="code-pill">${u.login}</span></td>
+                <td><span class="code-pill">${u.password}</span></td>
+                <td class="no-print"><button class="btn btn-danger" onclick="window.deleteUser('${uid}')">O'chirish</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    window.deleteUser = (uid) => {
+        if (confirm("O'quvchini ro'yxatdan o'chirasizmi?")) {
+            remove(ref(db, `users/${uid}`));
+        }
+    };
+
+    document.getElementById("exportLoginsBtn").addEventListener("click", () => {
+        const filterCls = document.getElementById("filterStudentClass").value;
+        let csv = "\uFEFFSinf,O'quvchi F.I.Sh,Login,Parol\n";
+        Object.values(allUsers).forEach(u => {
+            if (filterCls !== "all" && u.grade !== filterCls) return;
+            csv += `"${u.grade}-sinf","${u.name}","${u.login}","${u.password}"\n`;
+        });
+        downloadCsv(csv, "Oquvchilar_login_parol.csv");
+    });
+
+    // ADMIN: Testlar
+    document.getElementById("saveTestBtn").addEventListener("click", () => {
+        const title = document.getElementById("newTestTitle").value.trim();
+        const grade = document.getElementById("newTestClass").value;
+        const duration = parseInt(document.getElementById("newTestDuration").value) || 20;
+        const raw = document.getElementById("newTestRaw").value.trim();
+
+        if (!title || !raw) return alert("Test nomi va savollarni kiriting!");
+
+        const blocks = raw.split(/\n\s*\n/);
+        const questions = [];
+
+        blocks.forEach(block => {
+            const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+            if (lines.length >= 2) {
+                const qText = lines[0].replace(/^\d+[\.\)]\s*/, "");
+                const options = [];
+                let correctIdx = 0;
+                lines.slice(1).forEach((opt, i) => {
+                    if (opt.startsWith("*")) {
+                        correctIdx = i;
+                        options.push(opt.substring(1).trim());
                     } else {
-                        showToast("Faqat .docx, .txt, .csv yoki .json fayllarini yuklang!", "error");
-                        return;
+                        options.push(opt);
                     }
-
-                    if (parsed.length === 0) {
-                        showToast("Fayldan savollar ajratilmadi. Namuna Word (.docx) faylni yuklab formatni ko'ring!", "warning");
-                        return;
-                    }
-
-                    state.parsedPreview = parsed;
-                    renderPreviewBox(file.name);
-                    showToast(`${parsed.length} ta savol o'qildi! Tekshirib saqlang.`, "success");
-                } catch (err) {
-                    showToast("Xatolik: " + err.message, "error");
-                }
+                });
+                questions.push({ question: qText, options, correct: correctIdx });
             }
+        });
 
-            function renderPreviewBox(fileName) {
-                const box = document.getElementById('preview-box');
-                const list = document.getElementById('preview-list');
-                const letters = ['A', 'B', 'C', 'D'];
-                document.getElementById('preview-meta').textContent = `"${fileName}" faylidan ${state.parsedPreview.length} ta savol aniqlandi.`;
+        if (questions.length === 0) return alert("Savollar formati noto'g'ri!");
 
-                list.innerHTML = '';
-                state.parsedPreview.forEach((q, idx) => {
-                    const row = document.createElement('div');
-                    row.style.background = '#ffffff';
-                    row.style.padding = '12px';
-                    row.style.borderRadius = '10px';
-                    row.style.border = '1px solid #e2e8f0';
+        push(ref(db, "tests"), { title, grade, duration, questions });
+        document.getElementById("newTestTitle").value = "";
+        document.getElementById("newTestRaw").value = "";
+        alert(`Test saqlandi! (${questions.length} ta savol)`);
+    });
 
-                    const optionsHtml = q.options.map((o, oIdx) => `
-                        <span style="padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; ${oIdx === q.correct ? 'background:#ecfdf5; color:#065f46; font-weight:700; border:1px solid #a7f3d0;' : 'background:#f8fafc; color:#475569;'}">
-                            ${letters[oIdx]}) ${escapeHtml(o)}
-                        </span>
-                    `).join('');
+    function renderTestsAdmin() {
+        const container = document.getElementById("existingTestsList");
+        container.innerHTML = "";
+        Object.entries(allTests).forEach(([id, t]) => {
+            const div = document.createElement("div");
+            div.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.5rem;";
+            div.innerHTML = `<span><b>${t.title}</b> (${t.grade}-sinf, ${t.questions.length} savol, ${t.duration} daq)</span>
+                             <button class="btn btn-danger" onclick="window.deleteTest('${id}')">O'chirish</button>`;
+            container.appendChild(div);
+        });
+    }
 
-                    row.innerHTML = `
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-                            <strong style="font-size:0.88rem;">${idx + 1}. ${escapeHtml(q.text)}</strong>
-                            <select onchange="updatePreviewAnswer(${idx}, this.value)" style="width:auto; padding:4px 8px; font-size:0.8rem;">
-                                ${letters.map((L, oIdx) => `<option value="${oIdx}" ${q.correct === oIdx ? 'selected' : ''}>To'g'ri: ${L}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div style="display:flex; flex-wrap:wrap; gap:6px;">${optionsHtml}</div>
-                    `;
-                    list.appendChild(row);
-                });
+    window.deleteTest = (id) => {
+        if (confirm("Ushbu testni o'chirasizmi?")) remove(ref(db, `tests/${id}`));
+    };
 
-                box.classList.remove('hidden');
-            }
+    // ADMIN: Natijalar
+    document.getElementById("filterResultClass").addEventListener("change", renderResultsTable);
 
-            window.updatePreviewAnswer = function (idx, val) {
-                if (state.parsedPreview[idx]) {
-                    state.parsedPreview[idx].correct = Number(val);
-                    renderPreviewBox('Yuklangan fayl');
-                }
-            };
+    function renderResultsTable() {
+        const tbody = document.getElementById("resultsTableBody");
+        const filterCls = document.getElementById("filterResultClass").value;
+        tbody.innerHTML = "";
 
-            window.clearPreview = function () {
-                state.parsedPreview = [];
-                document.getElementById('preview-box').classList.add('hidden');
-            };
+        Object.entries(allResults).forEach(([id, r]) => {
+            if (filterCls !== "all" && r.grade !== filterCls) return;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${r.grade}-sinf</td>
+                <td><b>${r.student}</b></td>
+                <td>${r.testTitle}</td>
+                <td>${r.score} / ${r.total}</td>
+                <td><b>${r.percent}%</b></td>
+                <td style="font-size:0.85rem; color:#64748b;">${r.date}</td>
+                <td><button class="btn btn-danger" onclick="window.deleteResult('${id}')">×</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
 
-            window.commitPreviewQuestions = function (replaceExisting) {
-                if (state.parsedPreview.length === 0) return;
-                const sample = state.parsedPreview[0];
-                let all = loadQuestions();
+    window.deleteResult = (id) => {
+        if (confirm("Natijani o'chirib, o'quvchiga qayta topshirishga ruxsat berasizmi?")) {
+            remove(ref(db, `results/${id}`));
+        }
+    };
 
-                if (replaceExisting) {
-                    all = all.filter(q => !(q.grade === sample.grade && q.subject === sample.subject && q.quarter === sample.quarter));
-                }
+    document.getElementById("exportResultsBtn").addEventListener("click", () => {
+        let csv = "\uFEFFSinf,F.I.Sh,Test,To'g'ri,Jami,Foiz,Sana\n";
+        Object.values(allResults).forEach(r => {
+            csv += `"${r.grade}-sinf","${r.student}","${r.testTitle}",${r.score},${r.total},${r.percent}%,"${r.date}"\n`;
+        });
+        downloadCsv(csv, "CHSB_natijalar.csv");
+    });
 
-                const count = state.parsedPreview.length;
-                saveQuestions([...state.parsedPreview, ...all]);
-                window.clearPreview();
-                renderQuestionBank();
-                showToast(`${count} ta savoldan iborat CHSB testi yaratildi!`, "success");
-            };
-
-            // ==================== NAMUNA WORD (.DOCX) GENERATORI ====================
-            window.downloadSampleDocx = function () {
-                const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`;
-
-                const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`;
-
-                const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body>
-    <w:p><w:r><w:t>1. Python dasturlash tilida ekranga matn chiqarish funksiyasi qaysi?</w:t></w:r></w:p>
-    <w:p><w:r><w:t>A) input()</w:t></w:r></w:p>
-    <w:p><w:r><w:t>*B) print()</w:t></w:r></w:p>
-    <w:p><w:r><w:t>C) scan()</w:t></w:r></w:p>
-    <w:p><w:r><w:t>D) echo()</w:t></w:r></w:p>
-    <w:p><w:r><w:t></w:t></w:r></w:p>
-    <w:p><w:r><w:t>2. Sun'iy intellekt tizimlarida ma'lumotlardan mustaqil o'rganish usuli nima deb ataladi?</w:t></w:r></w:p>
-    <w:p><w:r><w:t>*A) Mashinaviy o'qitish (Machine Learning)</w:t></w:r></w:p>
-    <w:p><w:r><w:t>B) Matn terish</w:t></w:r></w:p>
-    <w:p><w:r><w:t>C) Fayl arxivlash</w:t></w:r></w:p>
-    <w:p><w:r><w:t>D) Chop etish</w:t></w:r></w:p>
-  </w:body>
-</w:document>`;
-
-                const zipBlob = buildUncompressedZip([
-                    { name: '[Content_Types].xml', content: contentTypesXml },
-                    { name: '_rels/.rels', content: relsXml },
-                    { name: 'word/document.xml', content: documentXml }
-                ]);
-
-                triggerDownload(zipBlob, 'CHSB_Namuna_Test.docx');
-                showToast("Namuna Word (.docx) fayli yuklab olindi!", "success");
-            };
-
-            window.downloadSampleTxt = function () {
-                const txt = [
-                    "1. Python dasturlash tilida ekranga matn chiqarish funksiyasi qaysi?",
-                    "A) input()",
-                    "*B) print()",
-                    "C) scan()",
-                    "D) echo()",
-                    "",
-                    "2. Sun'iy intellekt tizimlarida ma'lumotlardan mustaqil o'rganish usuli nima deb ataladi?",
-                    "*A) Mashinaviy o'qitish (Machine Learning)",
-                    "B) Matn terish",
-                    "C) Fayl arxivlash",
-                    "D) Chop etish"
-                ].join("\r\n");
-
-                triggerDownload(new Blob([txt], { type: 'text/plain;charset=utf-8' }), 'CHSB_Namuna_Test.txt');
-                showToast("Namuna .txt fayli yuklab olindi!", "success");
-            };
-
-            const crcTable = (function () {
-                const table = new Uint32Array(256);
-                for (let i = 0; i < 256; i++) {
-                    let c = i;
-                    for (let k = 0; k < 8; k++) {
-                        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-                    }
-                    table[i] = c;
-                }
-                return table;
-            })();
-
-            function crc32(bytes) {
-                let crc = 0xFFFFFFFF;
-                for (let i = 0; i < bytes.length; i++) {
-                    crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 0xFF];
-                }
-                return (crc ^ 0xFFFFFFFF) >>> 0;
-            }
-
-            function buildUncompressedZip(files) {
-                const encoder = new TextEncoder();
-                const localChunks = [];
-                const centralChunks = [];
-                let offset = 0;
-
-                files.forEach(f => {
-                    const nameBytes = encoder.encode(f.name);
-                    const dataBytes = encoder.encode(f.content);
-                    const checksum = crc32(dataBytes);
-
-                    const localHeader = new ArrayBuffer(30 + nameBytes.length);
-                    const lv = new DataView(localHeader);
-                    lv.setUint32(0, 0x04034b50, true);
-                    lv.setUint16(4, 20, true);
-                    lv.setUint32(14, checksum, true);
-                    lv.setUint32(18, dataBytes.length, true);
-                    lv.setUint32(22, dataBytes.length, true);
-                    lv.setUint16(26, nameBytes.length, true);
-                    new Uint8Array(localHeader, 30).set(nameBytes);
-
-                    localChunks.push(new Uint8Array(localHeader), dataBytes);
-
-                    const centralHeader = new ArrayBuffer(46 + nameBytes.length);
-                    const cv = new DataView(centralHeader);
-                    cv.setUint32(0, 0x02014b50, true);
-                    cv.setUint16(4, 20, true);
-                    cv.setUint16(6, 20, true);
-                    cv.setUint32(16, checksum, true);
-                    cv.setUint32(20, dataBytes.length, true);
-                    cv.setUint32(24, dataBytes.length, true);
-                    cv.setUint16(28, nameBytes.length, true);
-                    cv.setUint32(42, offset, true);
-                    new Uint8Array(centralHeader, 46).set(nameBytes);
-
-                    centralChunks.push(new Uint8Array(centralHeader));
-                    offset += localHeader.byteLength + dataBytes.length;
-                });
-
-                const cdSize = centralChunks.reduce((acc, c) => acc + c.length, 0);
-                const eocd = new ArrayBuffer(22);
-                const ev = new DataView(eocd);
-                ev.setUint32(0, 0x06054b50, true);
-                ev.setUint16(8, files.length, true);
-                ev.setUint16(10, files.length, true);
-                ev.setUint32(12, cdSize, true);
-                ev.setUint32(16, offset, true);
-
-                return new Blob([...localChunks, ...centralChunks, new Uint8Array(eocd)], {
-                    type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-                });
-            }
-
-            function triggerDownload(blob, filename) {
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = filename;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-            }
-
-            // ==================== 4. SAVOLLAR BAZASI RO'YXATI ====================
-            window.renderQuestionBank = function () {
-                const fSubj = document.getElementById('bank-filter-subj').value;
-                const fGrade = document.getElementById('bank-filter-grade').value;
-                const fQuarter = document.getElementById('bank-filter-quarter').value;
-
-                const filtered = loadQuestions().filter(q => {
-                    return (fSubj === 'ALL' || q.subject === fSubj) &&
-                           (fGrade === 'ALL' || q.grade === fGrade) &&
-                           (fQuarter === 'ALL' || q.quarter === fQuarter);
-                });
-
-                const list = document.getElementById('bank-list');
-                list.innerHTML = '';
-
-                if (filtered.length === 0) {
-                    list.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:0.9rem;">Tanlangan filtr bo'yicha savollar topilmadi.</div>`;
-                    return;
-                }
-
-                const letters = ['A', 'B', 'C', 'D'];
-                filtered.forEach((q, idx) => {
-                    const card = document.createElement('div');
-                    card.style.border = '1px solid var(--border-soft)';
-                    card.style.borderRadius = '12px';
-                    card.style.padding = '14px';
-                    card.style.background = '#ffffff';
-
-                    const subjBadge = q.subject === 'Informatika'
-                        ? `<span class="badge badge-blue">1. Informatika</span>`
-                        : `<span class="badge badge-teal">2. Sun'iy intellekt</span>`;
-
-                    const optsHtml = q.options.map((o, oIdx) => `
-                        <span style="padding: 4px 9px; border-radius: 7px; font-size: 0.8rem; ${oIdx === q.correct ? 'background:#ecfdf5; color:#065f46; font-weight:700; border:1px solid #a7f3d0;' : 'background:#f8fafc; color:#475569;'}">
-                            ${letters[oIdx]}) ${escapeHtml(o)}
-                        </span>
-                    `).join('');
-
-                    card.innerHTML = `
-                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                                ${subjBadge}
-                                <span class="badge badge-amber">${q.grade}-sinf • ${q.quarter}</span>
-                                <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">${q.points || 2} ball</span>
-                            </div>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">O'chirish</button>
-                        </div>
-                        <div style="font-weight:700; font-size:0.95rem; margin-bottom:8px; white-space: pre-line;">${idx + 1}. ${escapeHtml(q.text)}</div>
-                        <div style="display:flex; flex-wrap:wrap; gap:6px;">${optsHtml}</div>
-                    `;
-                    list.appendChild(card);
-                });
-            };
-
-            window.deleteQuestion = function (id) {
-                openModal("Savolni o'chirish", "<p>Ushbu savolni bazadan o'chirishni tasdiqlaysizmi?</p>", "O'chirish", () => {
-                    saveQuestions(loadQuestions().filter(q => q.id !== id));
-                    renderQuestionBank();
-                    showToast("Savol o'chirildi.", "info");
-                });
-            };
-
-            window.promptClearAllQuestions = function () {
-                openModal(
-                    "Barcha savollarni tozalash",
-                    "<p>Bazadagi barcha savollar o'chiriladi. Davom etasizmi?</p>",
-                    "Ha, barchasini o'chirish",
-                    () => {
-                        saveQuestions([]);
-                        renderQuestionBank();
-                        showToast("Barcha savollar tozalandi.", "info");
-                    }
-                );
-            };
-
-            // ==================== SAHIFA YUKLANGANDA ISHGA TUSHIRISH ====================
-            onStudentClassChange();
-            updateAdminPills();
-        })();
-    </script>
+    function downloadCsv(csvContent, filename) {
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.click();
+    }
+</script>
 </body>
 </html>
