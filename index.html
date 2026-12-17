@@ -37,6 +37,10 @@
         button.btn-danger { background: var(--danger); padding: 0.4rem 0.8rem; font-size: 0.85rem; }
         .hidden { display: none !important; }
         .question-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; background: #f8fafc; }
+        .type-badge { display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 12px; font-weight: 600; margin-left: 6px; vertical-align: middle; }
+        .badge-B { background: #dbeafe; color: #1e40af; }
+        .badge-Q { background: #fef3c7; color: #92400e; }
+        .badge-M { background: #fce7f3; color: #9d174d; }
         .option-label { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.5rem; cursor: pointer; background: white; }
         .option-label:hover { background: #eff6ff; border-color: var(--primary); }
         .option-label input { width: auto; }
@@ -113,8 +117,9 @@
     <div id="resultView" class="card hidden" style="text-align:center;">
         <h2 style="color:var(--success); font-size:1.8rem;">Test yakunlandi!</h2>
         <p id="resultStudent" style="font-size:1.1rem; margin:0.5rem 0;"></p>
-        <div style="font-size:2.5rem; font-weight:bold; color:var(--primary); margin:1.5rem 0;" id="resultScore">0 / 0</div>
-        <p id="resultPercent" style="font-size:1.2rem; color:#475569; margin-bottom:1.5rem;"></p>
+        <div style="font-size:2.5rem; font-weight:bold; color:var(--primary); margin:1.2rem 0;" id="resultScore">0 / 40 ball</div>
+        <p id="resultPercent" style="font-size:1.2rem; color:#475569; margin-bottom:0.6rem;"></p>
+        <p id="resultBreakdown" style="font-size:0.95rem; color:#64748b; margin-bottom:1.5rem;"></p>
         <button id="backToDashBtn" class="btn">Asosiy oynaga qaytish</button>
     </div>
 
@@ -214,14 +219,14 @@ Toshmatov Sardor"></textarea>
                 </div>
             </div>
             <div class="form-group">
-                <label>Savollarni kiriting (har bir savol orasida bo'sh qator qoldiring, to'g'ri javob oldiga * qo'ying):</label>
-                <textarea id="newTestRaw" rows="8" placeholder="1. Kompyuterning asosiy qurilmasi nima?
+                <label>Savollarni kiriting (savol boshida <b>(B)</b>, <b>(Q)</b> yoki <b>(M)</b> yozishingiz mumkin; yozilmasa tartib bo'yicha: 1–3 B, 4–13 Q, 14–15 M olinadi):</label>
+                <textarea id="newTestRaw" rows="8" placeholder="1. (B) Kompyuterning asosiy qurilmasi nima?
 *Protsessor
 Printer
 Skaner
 Kalonka
 
-2. 1 bayt necha bitga teng?
+4. (Q) 1 bayt necha bitga teng?
 4 bit
 *8 bit
 16 bit
@@ -255,7 +260,8 @@ Kalonka
                             <th>Sinf</th>
                             <th>F.I.Sh</th>
                             <th>Test</th>
-                            <th>Natija</th>
+                            <th>Ball</th>
+                            <th>B / Q / M</th>
                             <th>Foiz</th>
                             <th>Sana</th>
                             <th>Amal</th>
@@ -286,11 +292,35 @@ Kalonka
     };
 
     const TEACHER_EMAIL = "teacher@chsb.uz";
+
+    // CHSB baholash mezonlari
+    const POINTS_BY_TYPE = {
+        B: 2,    // Bilish: 3 ta savol * 2 = 6 ball
+        Q: 2.4,  // Qo'llash: 10 ta savol * 2.4 = 24 ball
+        M: 5     // Mulohaza: 2 ta savol * 5 = 10 ball
+    };
+
+    const TYPE_NAMES = {
+        B: "Bilish",
+        Q: "Qo'llash",
+        M: "Mulohaza"
+    };
+
+    function getQuestionType(q, index) {
+        if (q.type && POINTS_BY_TYPE[q.type] !== undefined) return q.type;
+        if (index < 3) return "B";   // 1-3 savollar (Bilish)
+        if (index < 13) return "Q";  // 4-13 savollar (Qo'llash)
+        return "M";                  // 14-15 savollar (Mulohaza)
+    }
+
+    function round1(num) {
+        return Number(num.toFixed(1));
+    }
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getDatabase(app);
 
-    // O'qituvchini tizimdan chiqarmasdan yangi o'quvchi yaratish uchun ikkilamchi ilova
     const secondaryApp = initializeApp(firebaseConfig, "Secondary");
     const secondaryAuth = getAuth(secondaryApp);
 
@@ -314,7 +344,6 @@ Kalonka
             return;
         }
 
-        // Agar @ belgisi yozilmagan bo'lsa, avtomatik @chsb.uz qo'shamiz
         if (!login.includes("@")) {
             login = `${login}@chsb.uz`;
         }
@@ -336,7 +365,6 @@ Kalonka
         signOut(auth);
     });
 
-    // Foydalanuvchi holatini kuzatish
     onAuthStateChanged(auth, async (user) => {
         hideAllViews();
         if (!user) {
@@ -348,7 +376,6 @@ Kalonka
 
         document.getElementById("logoutBtn").classList.remove("hidden");
 
-        // Ma'lumotlarni yuklash
         onValue(ref(db, "tests"), (snap) => {
             allTests = snap.val() || {};
             if (user.email === TEACHER_EMAIL) renderTestsAdmin();
@@ -368,7 +395,6 @@ Kalonka
                 renderStudentsTable();
             });
         } else {
-            // O'quvchi profilini olish
             const snap = await get(ref(db, `users/${user.uid}`));
             currentUserProfile = snap.val();
             if (!currentUserProfile) {
@@ -397,9 +423,10 @@ Kalonka
         sel.innerHTML = '<option value="">-- Testni tanlang --</option>';
         Object.entries(allTests).forEach(([id, test]) => {
             if (test.grade === currentUserProfile.grade) {
+                const maxPts = round1(test.questions.reduce((sum, q, idx) => sum + POINTS_BY_TYPE[getQuestionType(q, idx)], 0));
                 const opt = document.createElement("option");
                 opt.value = id;
-                opt.textContent = `${test.title} (${test.questions.length} savol, ${test.duration} daqiqa)`;
+                opt.textContent = `${test.title} (${test.questions.length} savol, ${maxPts} ball, ${test.duration} daqiqa)`;
                 sel.appendChild(opt);
             }
         });
@@ -425,6 +452,8 @@ Kalonka
         const container = document.getElementById("questionsContainer");
         container.innerHTML = "";
         currentTest.questions.forEach((q, idx) => {
+            const qType = getQuestionType(q, idx);
+            const qPoint = POINTS_BY_TYPE[qType];
             const qDiv = document.createElement("div");
             qDiv.className = "question-card";
             let optionsHtml = "";
@@ -436,7 +465,13 @@ Kalonka
                     </label>
                 `;
             });
-            qDiv.innerHTML = `<p style="font-weight:600; margin-bottom:0.5rem;">${idx + 1}. ${q.question}</p>${optionsHtml}`;
+            qDiv.innerHTML = `
+                <p style="font-weight:600; margin-bottom:0.5rem;">
+                    ${idx + 1}. ${q.question}
+                    <span class="type-badge badge-${qType}">${TYPE_NAMES[qType]} (${qType}) - ${qPoint} ball</span>
+                </p>
+                ${optionsHtml}
+            `;
             container.appendChild(qDiv);
         });
 
@@ -464,25 +499,40 @@ Kalonka
 
     function finishQuiz() {
         clearInterval(timerInterval);
-        let correctCount = 0;
-        const total = currentTest.questions.length;
+        let score = 0;
+        let maxScore = 0;
+        let breakdown = { B: 0, Q: 0, M: 0 };
 
         currentTest.questions.forEach((q, idx) => {
+            const qType = getQuestionType(q, idx);
+            const qPoint = POINTS_BY_TYPE[qType];
+            maxScore += qPoint;
+
             const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
             if (selected && parseInt(selected.value) === q.correct) {
-                correctCount++;
+                score += qPoint;
+                breakdown[qType] += qPoint;
             }
         });
 
-        const percent = Math.round((correctCount / total) * 100);
+        score = round1(score);
+        maxScore = round1(maxScore);
+        const bScore = round1(breakdown.B);
+        const qScore = round1(breakdown.Q);
+        const mScore = round1(breakdown.M);
+        const percent = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+
         push(ref(db, "results"), {
             uid: auth.currentUser.uid,
             grade: currentUserProfile.grade,
             student: currentUserProfile.name,
             testId: currentTest.id,
             testTitle: currentTest.title,
-            score: correctCount,
-            total: total,
+            score: score,
+            total: maxScore,
+            bScore: bScore,
+            qScore: qScore,
+            mScore: mScore,
             percent: percent,
             date: new Date().toLocaleString("uz-UZ")
         });
@@ -490,8 +540,9 @@ Kalonka
         hideAllViews();
         document.getElementById("resultView").classList.remove("hidden");
         document.getElementById("resultStudent").textContent = `${currentUserProfile.grade}-sinf: ${currentUserProfile.name}`;
-        document.getElementById("resultScore").textContent = `${correctCount} / ${total}`;
+        document.getElementById("resultScore").textContent = `${score} / ${maxScore} ball`;
         document.getElementById("resultPercent").textContent = `Natija: ${percent}%`;
+        document.getElementById("resultBreakdown").textContent = `Bilish (B): ${bScore} ball | Qo'llash (Q): ${qScore} ball | Mulohaza (M): ${mScore} ball`;
     }
 
     document.getElementById("backToDashBtn").addEventListener("click", () => {
@@ -619,10 +670,21 @@ Kalonka
         const blocks = raw.split(/\n\s*\n/);
         const questions = [];
 
-        blocks.forEach(block => {
+        blocks.forEach((block, idx) => {
             const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
             if (lines.length >= 2) {
-                const qText = lines[0].replace(/^\d+[\.\)]\s*/, "");
+                let qText = lines[0].replace(/^\d+[\.\)]\s*/, "");
+                let qType = null;
+
+                // Matn ichida (B), (Q) yoki (M) borligini tekshirish
+                const typeMatch = qText.match(/\(([BQM])\)/i);
+                if (typeMatch) {
+                    qType = typeMatch[1].toUpperCase();
+                    qText = qText.replace(/\([BQM]\)\s*/i, "").trim();
+                } else {
+                    qType = idx < 3 ? "B" : (idx < 13 ? "Q" : "M");
+                }
+
                 const options = [];
                 let correctIdx = 0;
                 lines.slice(1).forEach((opt, i) => {
@@ -633,25 +695,27 @@ Kalonka
                         options.push(opt);
                     }
                 });
-                questions.push({ question: qText, options, correct: correctIdx });
+                questions.push({ question: qText, options, correct: correctIdx, type: qType });
             }
         });
 
         if (questions.length === 0) return alert("Savollar formati noto'g'ri!");
 
+        const maxPts = round1(questions.reduce((sum, q) => sum + POINTS_BY_TYPE[q.type], 0));
         push(ref(db, "tests"), { title, grade, duration, questions });
         document.getElementById("newTestTitle").value = "";
         document.getElementById("newTestRaw").value = "";
-        alert(`Test saqlandi! (${questions.length} ta savol)`);
+        alert(`Test saqlandi! (${questions.length} ta savol, jami ${maxPts} ball)`);
     });
 
     function renderTestsAdmin() {
         const container = document.getElementById("existingTestsList");
         container.innerHTML = "";
         Object.entries(allTests).forEach(([id, t]) => {
+            const maxPts = round1(t.questions.reduce((sum, q, idx) => sum + POINTS_BY_TYPE[getQuestionType(q, idx)], 0));
             const div = document.createElement("div");
             div.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:0.7rem; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.5rem;";
-            div.innerHTML = `<span><b>${t.title}</b> (${t.grade}-sinf, ${t.questions.length} savol, ${t.duration} daq)</span>
+            div.innerHTML = `<span><b>${t.title}</b> (${t.grade}-sinf, ${t.questions.length} savol, ${maxPts} ball, ${t.duration} daq)</span>
                              <button class="btn btn-danger" onclick="window.deleteTest('${id}')">O'chirish</button>`;
             container.appendChild(div);
         });
@@ -671,12 +735,14 @@ Kalonka
 
         Object.entries(allResults).forEach(([id, r]) => {
             if (filterCls !== "all" && r.grade !== filterCls) return;
+            const bqmText = (r.bScore !== undefined) ? `B:${r.bScore} | Q:${r.qScore} | M:${r.mScore}` : "—";
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${r.grade}-sinf</td>
                 <td><b>${r.student}</b></td>
                 <td>${r.testTitle}</td>
-                <td>${r.score} / ${r.total}</td>
+                <td><b>${r.score}</b> / ${r.total}</td>
+                <td style="font-size:0.85rem;">${bqmText}</td>
                 <td><b>${r.percent}%</b></td>
                 <td style="font-size:0.85rem; color:#64748b;">${r.date}</td>
                 <td><button class="btn btn-danger" onclick="window.deleteResult('${id}')">×</button></td>
@@ -692,9 +758,9 @@ Kalonka
     };
 
     document.getElementById("exportResultsBtn").addEventListener("click", () => {
-        let csv = "\uFEFFSinf,F.I.Sh,Test,To'g'ri,Jami,Foiz,Sana\n";
+        let csv = "\uFEFFSinf,F.I.Sh,Test,Ball,Jami ball,B (Bilish),Q (Qo'llash),M (Mulohaza),Foiz,Sana\n";
         Object.values(allResults).forEach(r => {
-            csv += `"${r.grade}-sinf","${r.student}","${r.testTitle}",${r.score},${r.total},${r.percent}%,"${r.date}"\n`;
+            csv += `"${r.grade}-sinf","${r.student}","${r.testTitle}",${r.score},${r.total},${r.bScore ?? ""},${r.qScore ?? ""},${r.mScore ?? ""},${r.percent}%,"${r.date}"\n`;
         });
         downloadCsv(csv, "CHSB_natijalar.csv");
     });
