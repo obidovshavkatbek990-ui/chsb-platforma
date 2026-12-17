@@ -56,6 +56,8 @@
             .card { box-shadow: none; padding: 0; }
         }
     </style>
+    <!-- Excel (.xlsx, .xls, .csv) fayllarni o'qish uchun SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
@@ -137,16 +139,26 @@
                 <h3 style="margin-bottom:0.8rem;">Yangi o'quvchilar uchun login-parol yaratish</h3>
                 <div class="grid-2">
                     <div class="form-group">
-                        <label>Sinfni tanlang:</label>
-                        <select id="addStudentClass">
-                            <option value="5">5-sinf</option>
-                            <option value="6">6-sinf</option>
-                            <option value="7">7-sinf</option>
-                            <option value="8">8-sinf</option>
-                            <option value="9">9-sinf</option>
-                            <option value="10">10-sinf</option>
-                            <option value="11">11-sinf</option>
-                        </select>
+                        <label>Sinf va toifani tanlang:</label>
+                        <div style="display:flex; gap:8px;">
+                            <select id="addStudentClass" style="flex:1;">
+                                <option value="5">5-sinf</option>
+                                <option value="6">6-sinf</option>
+                                <option value="7">7-sinf</option>
+                                <option value="8">8-sinf</option>
+                                <option value="9">9-sinf</option>
+                                <option value="10">10-sinf</option>
+                                <option value="11">11-sinf</option>
+                            </select>
+                            <select id="addStudentGroup" style="flex:1;">
+                                <option value="A">A</option>
+                                <option value="AU">AU</option>
+                                <option value="B">B</option>
+                                <option value="BU">BU</option>
+                                <option value="D">D</option>
+                                <option value="DU">DU</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>O'quvchilar ro'yxati (har biri yangi qatordan):</label>
@@ -155,21 +167,36 @@ Karimova Madina
 Toshmatov Sardor"></textarea>
                     </div>
                 </div>
-                <button id="createStudentsBtn" class="btn btn-success">Login va parollarni yaratish</button>
-                <span id="createProgress" style="margin-left:10px; font-weight:600; color:var(--primary);"></span>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <button id="createStudentsBtn" class="btn btn-success">Login va parollarni yaratish</button>
+                    <input type="file" id="importExcelInput" accept=".xlsx,.xls,.csv" class="hidden">
+                    <button id="importExcelBtn" class="btn" style="background:#0284c7;">Excel fayldan yuklash (.xlsx/.csv)</button>
+                    <span id="createProgress" style="font-weight:600; color:var(--primary);"></span>
+                </div>
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;" class="no-print">
-                <select id="filterStudentClass" style="width:auto;">
-                    <option value="all">Barcha sinflar</option>
-                    <option value="5">5-sinf</option>
-                    <option value="6">6-sinf</option>
-                    <option value="7">7-sinf</option>
-                    <option value="8">8-sinf</option>
-                    <option value="9">9-sinf</option>
-                    <option value="10">10-sinf</option>
-                    <option value="11">11-sinf</option>
-                </select>
+                <div style="display:flex; gap:8px;">
+                    <select id="filterStudentClass" style="width:auto;">
+                        <option value="all">Barcha sinflar</option>
+                        <option value="5">5-sinf</option>
+                        <option value="6">6-sinf</option>
+                        <option value="7">7-sinf</option>
+                        <option value="8">8-sinf</option>
+                        <option value="9">9-sinf</option>
+                        <option value="10">10-sinf</option>
+                        <option value="11">11-sinf</option>
+                    </select>
+                    <select id="filterStudentGroup" style="width:auto;">
+                        <option value="all">Barcha toifalar</option>
+                        <option value="A">A</option>
+                        <option value="AU">AU</option>
+                        <option value="B">B</option>
+                        <option value="BU">BU</option>
+                        <option value="D">D</option>
+                        <option value="DU">DU</option>
+                    </select>
+                </div>
                 <div style="display:flex; gap:8px;">
                     <button id="exportLoginsBtn" class="btn btn-success" style="padding:0.5rem 1rem; font-size:0.9rem;">Loginlarni Excel (CSV) yuklash</button>
                     <button onclick="window.print()" class="btn" style="padding:0.5rem 1rem; font-size:0.9rem;">Chop etish (Print)</button>
@@ -241,16 +268,27 @@ Kalonka
         <!-- TAB 3: NATIJALAR -->
         <div id="resultsTab" class="tab-content hidden">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:10px;">
-                <select id="filterResultClass" style="width:auto;">
-                    <option value="all">Barcha sinflar</option>
-                    <option value="5">5-sinf</option>
-                    <option value="6">6-sinf</option>
-                    <option value="7">7-sinf</option>
-                    <option value="8">8-sinf</option>
-                    <option value="9">9-sinf</option>
-                    <option value="10">10-sinf</option>
-                    <option value="11">11-sinf</option>
-                </select>
+                <div style="display:flex; gap:8px;">
+                    <select id="filterResultClass" style="width:auto;">
+                        <option value="all">Barcha sinflar</option>
+                        <option value="5">5-sinf</option>
+                        <option value="6">6-sinf</option>
+                        <option value="7">7-sinf</option>
+                        <option value="8">8-sinf</option>
+                        <option value="9">9-sinf</option>
+                        <option value="10">10-sinf</option>
+                        <option value="11">11-sinf</option>
+                    </select>
+                    <select id="filterResultGroup" style="width:auto;">
+                        <option value="all">Barcha toifalar</option>
+                        <option value="A">A</option>
+                        <option value="AU">AU</option>
+                        <option value="B">B</option>
+                        <option value="BU">BU</option>
+                        <option value="D">D</option>
+                        <option value="DU">DU</option>
+                    </select>
+                </div>
                 <button id="exportResultsBtn" class="btn btn-success" style="padding:0.5rem 1rem; font-size:0.9rem;">Natijalarni Excel (CSV) yuklash</button>
             </div>
             <div style="overflow-x:auto;">
@@ -416,13 +454,15 @@ Kalonka
         });
     }
 
-    // O'QUVCHI: Sinf testlarini chiqarish
+    // O'QUVCHI: Sinf testlarini chiqarish (9-B o'quvchiga ham 9, ham 9-B testlari ko'rinadi)
     function updateStudentTests() {
         if (!currentUserProfile) return;
         const sel = document.getElementById("studentTestSelect");
         sel.innerHTML = '<option value="">-- Testni tanlang --</option>';
+        const studentBaseGrade = String(currentUserProfile.grade).split("-")[0];
+
         Object.entries(allTests).forEach(([id, test]) => {
-            if (test.grade === currentUserProfile.grade) {
+            if (test.grade === currentUserProfile.grade || test.grade === studentBaseGrade) {
                 const maxPts = round1(test.questions.reduce((sum, q, idx) => sum + POINTS_BY_TYPE[getQuestionType(q, idx)], 0));
                 const opt = document.createElement("option");
                 opt.value = id;
@@ -580,14 +620,19 @@ Kalonka
     }
 
     document.getElementById("createStudentsBtn").addEventListener("click", async () => {
-        const grade = document.getElementById("addStudentClass").value;
+        const cls = document.getElementById("addStudentClass").value;
+        const grp = document.getElementById("addStudentGroup").value;
+        const grade = `${cls}-${grp}`;
+
         const raw = document.getElementById("addStudentsList").value.trim();
         if (!raw) return alert("O'quvchilar ro'yxatini kiriting!");
 
         const names = raw.split("\n").map(n => n.trim()).filter(Boolean);
         const btn = document.getElementById("createStudentsBtn");
+        const importBtn = document.getElementById("importExcelBtn");
         const progress = document.getElementById("createProgress");
         btn.disabled = true;
+        importBtn.disabled = true;
 
         let createdCount = 0;
         for (let i = 0; i < names.length; i++) {
@@ -595,7 +640,8 @@ Kalonka
             progress.textContent = `Yaratilmoqda: ${i + 1} / ${names.length}...`;
 
             const slug = makeSlug(name) || `student${Date.now()}`;
-            const randomNum = Math.floor(10 + Math.random() * 89);
+            let randomNum = Math.floor(10 + Math.random() * 89);
+            if (randomNum === 13) randomNum = 14;
             const shortLogin = `${slug}${randomNum}`;
             const email = `${shortLogin}@chsb.uz`;
             const password = generatePassword();
@@ -616,20 +662,118 @@ Kalonka
         }
 
         btn.disabled = false;
+        importBtn.disabled = false;
         progress.textContent = "";
         document.getElementById("addStudentsList").value = "";
-        alert(`${createdCount} ta o'quvchi uchun login va parol yaratildi!`);
+        alert(`${grade}-sinf uchun ${createdCount} ta o'quvchi yaratildi!`);
+    });
+
+    // ADMIN: Excel (.xlsx, .xls, .csv) fayldan tayyor login-parollarni yuklash
+    document.getElementById("importExcelBtn").addEventListener("click", () => {
+        document.getElementById("importExcelInput").value = "";
+        document.getElementById("importExcelInput").click();
+    });
+
+    document.getElementById("importExcelInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const cls = document.getElementById("addStudentClass").value;
+        const grp = document.getElementById("addStudentGroup").value;
+        const grade = `${cls}-${grp}`;
+
+        const progress = document.getElementById("createProgress");
+        const importBtn = document.getElementById("importExcelBtn");
+        const createBtn = document.getElementById("createStudentsBtn");
+
+        try {
+            const data = await file.arrayBuffer();
+            const workbook = XLSX.read(data, { type: "array" });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: "" });
+
+            if (!rows || rows.length < 2) {
+                return alert("Excel fayl bo'sh yoki formati noto'g'ri!");
+            }
+
+            const startIndex = String(rows[0][0]).toLowerCase().includes("f.i") ||
+                               String(rows[0][1]).toLowerCase().includes("login") ? 1 : 0;
+
+            const students = [];
+            for (let i = startIndex; i < rows.length; i++) {
+                const row = rows[i];
+                const name = String(row[0] || "").trim();
+                const rawLogin = String(row[1] || "").trim().toLowerCase().replace(/\s+/g, "").replace(/@chsb\.uz$/, "");
+                const password = String(row[2] || "").trim();
+                if (name && rawLogin && password) {
+                    students.push({ name, login: rawLogin, password });
+                }
+            }
+
+            if (students.length === 0) {
+                return alert("Faylda F.I.O, Login va Parol ustunlari topilmadi!");
+            }
+
+            if (!confirm(`${grade}-sinfga Excel fayldan ${students.length} ta o'quvchini qo'shasizmi?`)) {
+                return;
+            }
+
+            importBtn.disabled = true;
+            createBtn.disabled = true;
+
+            let createdCount = 0;
+            let failed = [];
+
+            for (let i = 0; i < students.length; i++) {
+                const s = students[i];
+                progress.textContent = `Excel'dan yuklanmoqda: ${i + 1} / ${students.length}...`;
+                const email = `${s.login}@chsb.uz`;
+
+                try {
+                    const cred = await createUserWithEmailAndPassword(secondaryAuth, email, s.password);
+                    await set(ref(db, `users/${cred.user.uid}`), {
+                        name: s.name,
+                        grade: grade,
+                        login: s.login,
+                        password: s.password
+                    });
+                    await signOut(secondaryAuth);
+                    createdCount++;
+                } catch (err) {
+                    console.error("Xatolik:", s.name, err);
+                    failed.push(`${s.name} (${err.code})`);
+                }
+            }
+
+            if (failed.length > 0) {
+                alert(`${createdCount} ta o'quvchi yuklandi.\nXatolik bo'lganlar:\n` + failed.join("\n"));
+            } else {
+                alert(`${createdCount} ta o'quvchi ${grade}-sinfga Excel fayldan muvaffaqiyatli yuklandi!`);
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Excel faylni o'qishda xatolik yuz berdi!");
+        } finally {
+            importBtn.disabled = false;
+            createBtn.disabled = false;
+            progress.textContent = "";
+        }
     });
 
     document.getElementById("filterStudentClass").addEventListener("change", renderStudentsTable);
+    document.getElementById("filterStudentGroup").addEventListener("change", renderStudentsTable);
 
     function renderStudentsTable() {
         const tbody = document.getElementById("studentsTableBody");
         const filterCls = document.getElementById("filterStudentClass").value;
+        const filterGrp = document.getElementById("filterStudentGroup").value;
         tbody.innerHTML = "";
 
         Object.entries(allUsers).forEach(([uid, u]) => {
-            if (filterCls !== "all" && u.grade !== filterCls) return;
+            const [uCls, uGrp] = String(u.grade || "").split("-");
+            if (filterCls !== "all" && uCls !== filterCls) return;
+            if (filterGrp !== "all" && uGrp !== filterGrp) return;
+
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${u.grade}-sinf</td>
@@ -650,9 +794,12 @@ Kalonka
 
     document.getElementById("exportLoginsBtn").addEventListener("click", () => {
         const filterCls = document.getElementById("filterStudentClass").value;
+        const filterGrp = document.getElementById("filterStudentGroup").value;
         let csv = "\uFEFFSinf,O'quvchi F.I.Sh,Login,Parol\n";
         Object.values(allUsers).forEach(u => {
-            if (filterCls !== "all" && u.grade !== filterCls) return;
+            const [uCls, uGrp] = String(u.grade || "").split("-");
+            if (filterCls !== "all" && uCls !== filterCls) return;
+            if (filterGrp !== "all" && uGrp !== filterGrp) return;
             csv += `"${u.grade}-sinf","${u.name}","${u.login}","${u.password}"\n`;
         });
         downloadCsv(csv, "Oquvchilar_login_parol.csv");
@@ -676,7 +823,6 @@ Kalonka
                 let qText = lines[0].replace(/^\d+[\.\)]\s*/, "");
                 let qType = null;
 
-                // Matn ichida (B), (Q) yoki (M) borligini tekshirish
                 const typeMatch = qText.match(/\(([BQM])\)/i);
                 if (typeMatch) {
                     qType = typeMatch[1].toUpperCase();
@@ -727,14 +873,19 @@ Kalonka
 
     // ADMIN: Natijalar
     document.getElementById("filterResultClass").addEventListener("change", renderResultsTable);
+    document.getElementById("filterResultGroup").addEventListener("change", renderResultsTable);
 
     function renderResultsTable() {
         const tbody = document.getElementById("resultsTableBody");
         const filterCls = document.getElementById("filterResultClass").value;
+        const filterGrp = document.getElementById("filterResultGroup").value;
         tbody.innerHTML = "";
 
         Object.entries(allResults).forEach(([id, r]) => {
-            if (filterCls !== "all" && r.grade !== filterCls) return;
+            const [rCls, rGrp] = String(r.grade || "").split("-");
+            if (filterCls !== "all" && rCls !== filterCls) return;
+            if (filterGrp !== "all" && rGrp !== filterGrp) return;
+
             const bqmText = (r.bScore !== undefined) ? `B:${r.bScore} | Q:${r.qScore} | M:${r.mScore}` : "—";
             const tr = document.createElement("tr");
             tr.innerHTML = `
@@ -758,8 +909,13 @@ Kalonka
     };
 
     document.getElementById("exportResultsBtn").addEventListener("click", () => {
+        const filterCls = document.getElementById("filterResultClass").value;
+        const filterGrp = document.getElementById("filterResultGroup").value;
         let csv = "\uFEFFSinf,F.I.Sh,Test,Ball,Jami ball,B (Bilish),Q (Qo'llash),M (Mulohaza),Foiz,Sana\n";
         Object.values(allResults).forEach(r => {
+            const [rCls, rGrp] = String(r.grade || "").split("-");
+            if (filterCls !== "all" && rCls !== filterCls) return;
+            if (filterGrp !== "all" && rGrp !== filterGrp) return;
             csv += `"${r.grade}-sinf","${r.student}","${r.testTitle}",${r.score},${r.total},${r.bScore ?? ""},${r.qScore ?? ""},${r.mScore ?? ""},${r.percent}%,"${r.date}"\n`;
         });
         downloadCsv(csv, "CHSB_natijalar.csv");
